@@ -1,0 +1,3723 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAPERS, PLEASE: GALACTIC BORDER CHECKPOINT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk-dark: #161a1d;
+      --desk-steel: #232a2f;
+      --desk-panel: #2c353c;
+      --desk-border: #485660;
+      --crt-bg: #0b1611;
+      --crt-green: #4af69b;
+      --crt-amber: #ffbe3b;
+      --crt-red: #ff4d4d;
+      --paper-bg: #efe4c6;
+      --paper-edge: #cfc097;
+      --paper-ink: #1a1712;
+      --card-bg: #dce8ee;
+      --card-edge: #9eb7c4;
+      --card-ink: #10232e;
+      --xray-bg: #061b24;
+      --xray-ink: #5cf2ff;
+      --stamp-green: #147a3d;
+      --stamp-red: #b81d24;
+      --citation-bg: #fff0c2;
+      --citation-pink: #d43f62;
+      --font-mono: 'Share Tech Mono', monospace;
+      --font-crt: 'VT323', monospace;
+      --font-read: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-y: auto;
+      background-color: var(--desk-dark);
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(74, 246, 155, 0.05), transparent 40%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      color: #e6ecef;
+      font-family: var(--font-read);
+    }
+
+    body {
+      padding-bottom: 80px;
+    }
+
+    /* TOP BUREAUCRATIC BAR */
+    .top-bar {
+      background: linear-gradient(180deg, #2b3339 0%, #1c2226 100%);
+      border-bottom: 3px solid #4d5c66;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      background: #14181b;
+      border: 2px solid var(--crt-amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: inset 0 0 10px rgba(255, 190, 59, 0.25);
+    }
+
+    .brand-title {
+      font-family: var(--font-crt);
+      font-size: 1.95rem;
+      line-height: 0.95;
+      letter-spacing: 1.5px;
+      color: var(--crt-amber);
+      text-shadow: 0 0 10px rgba(255, 190, 59, 0.35);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #9bb0bd;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 8px 14px;
+      border: 2px solid #5c6d78;
+      background: #2b353d;
+      color: #eef5f8;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background: #394650;
+      border-color: #8aa0ae;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: #1d6b42;
+      border-color: #4af69b;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #0e3d24;
+    }
+
+    .btn-primary:hover {
+      background: #238350;
+    }
+
+    .btn-amber {
+      background: #875d0c;
+      border-color: #ffbe3b;
+      color: #fff8e6;
+      box-shadow: 0 3px 0 #4f3504;
+    }
+
+    .btn-amber:hover {
+      background: #a57210;
+    }
+
+    .btn-danger {
+      background: #7c1f25;
+      border-color: #ff5f68;
+      color: #fff;
+      box-shadow: 0 3px 0 #470f13;
+    }
+
+    .btn-danger:hover {
+      background: #9c272f;
+    }
+
+    .btn-blue {
+      background: #1d4e73;
+      border-color: #5cc8ff;
+      color: #ffffff;
+    }
+
+    .btn-blue:hover {
+      background: #266494;
+    }
+
+    .btn-lg {
+      font-size: 1.25rem;
+      padding: 13px 26px;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 18px 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== PHASE 1: LOBBY ==================== */
+    .lobby-wrap {
+      max-width: 1120px;
+      margin: 18px auto 0;
+    }
+
+    .ministry-banner {
+      background: linear-gradient(135deg, #1b2226 0%, #263138 100%);
+      border: 3px solid var(--crt-amber);
+      border-radius: 8px;
+      padding: 26px 28px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+      margin-bottom: 22px;
+    }
+
+    .ministry-stamp-decor {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--crt-green);
+      border: 2px solid var(--crt-green);
+      padding: 3px 9px;
+      transform: rotate(4deg);
+      opacity: 0.85;
+    }
+
+    .ministry-banner h1 {
+      font-family: var(--font-crt);
+      font-size: 3.4rem;
+      margin: 0;
+      color: var(--crt-amber);
+      letter-spacing: 3px;
+      text-shadow: 0 0 16px rgba(255, 190, 59, 0.3);
+    }
+
+    .ministry-banner p {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      color: #c7d6df;
+      margin: 8px 0 0;
+    }
+
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .lobby-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .steel-panel {
+      background: var(--desk-steel);
+      border: 2px solid var(--desk-border);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      color: var(--crt-amber);
+      border-bottom: 2px dashed #4a5a64;
+      padding-bottom: 8px;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+
+    .booth-count-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #181e22;
+      border: 1px solid #3c4a54;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .booth-count-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .crt-pill {
+      font-family: var(--font-crt);
+      font-size: 1.85rem;
+      background: var(--crt-bg);
+      color: var(--crt-green);
+      border: 2px solid #28573f;
+      padding: 2px 16px;
+      border-radius: 4px;
+      min-width: 64px;
+      text-align: center;
+      text-shadow: 0 0 8px rgba(74, 246, 155, 0.5);
+    }
+
+    .booth-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .booth-inputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .booth-input-item {
+      background: #1a2126;
+      border: 1px solid #3e4d57;
+      border-radius: 6px;
+      padding: 10px;
+    }
+
+    .booth-input-item label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #93a9b7;
+      margin-bottom: 5px;
+    }
+
+    .booth-input-item input,
+    .credits-input {
+      width: 100%;
+      background: #0e1417;
+      border: 2px solid #485a66;
+      color: #ffffff;
+      font-family: var(--font-read);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 4px;
+    }
+
+    .booth-input-item input:focus,
+    .credits-input:focus {
+      outline: none;
+      border-color: var(--crt-green);
+    }
+
+    .scoring-board {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .score-rule-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 6px;
+      border: 2px solid;
+      background: #171d21;
+    }
+
+    .score-rule-card.good {
+      border-color: #2f855a;
+    }
+
+    .score-rule-card.bad {
+      border-color: #c53030;
+      background: #231417;
+    }
+
+    .score-rule-text {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .score-rule-text small {
+      display: block;
+      color: #9bb0bd;
+      font-weight: 500;
+      font-size: 0.86rem;
+      margin-top: 2px;
+    }
+
+    .score-badge {
+      font-family: var(--font-crt);
+      font-size: 1.75rem;
+      padding: 4px 12px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .score-badge.plus {
+      background: #123d26;
+      color: #5cf5a6;
+      border: 1px solid #35b372;
+    }
+
+    .score-badge.minus {
+      background: #471419;
+      color: #ff6b72;
+      border: 1px solid #e0434b;
+    }
+
+    .lobby-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* ==================== PHASE 2: GAME SCREEN ==================== */
+    .day-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      background: #1b2227;
+      border: 2px solid #3c4b55;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .day-tab {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      padding: 7px 14px;
+      background: #252f36;
+      border: 2px solid #485964;
+      color: #b5c6d1;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .day-tab.active {
+      background: var(--crt-amber);
+      border-color: #ffe299;
+      color: #16140d;
+      box-shadow: 0 0 12px rgba(255, 190, 59, 0.4);
+    }
+
+    .day-tab.done {
+      border-color: #36a168;
+      color: #82f5b7;
+    }
+
+    .day-tab.active.done {
+      color: #16140d;
+    }
+
+    .mode-switch-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* SCOREBOARD PANEL */
+    .scoreboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .booth-card {
+      background: linear-gradient(180deg, #273138 0%, #1d252a 100%);
+      border: 2px solid #4c5d68;
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .booth-card.flash-plus {
+      border-color: var(--crt-green);
+      box-shadow: 0 0 16px rgba(74, 246, 155, 0.45);
+    }
+
+    .booth-card.flash-minus {
+      border-color: var(--crt-red);
+      box-shadow: 0 0 16px rgba(255, 77, 77, 0.55);
+    }
+
+    .booth-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .booth-name {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #f0f6fa;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .booth-credits {
+      font-family: var(--font-crt);
+      font-size: 1.75rem;
+      background: var(--crt-bg);
+      color: var(--crt-green);
+      border: 2px solid #26593f;
+      padding: 0 10px;
+      border-radius: 4px;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .booth-credits.low {
+      color: #ff6e6e;
+      border-color: #7d2529;
+    }
+
+    .booth-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 5px;
+    }
+
+    .mini-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 4px;
+      border: 1px solid;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.12s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .mini-btn:hover {
+      filter: brightness(1.18);
+    }
+
+    .mini-btn:active {
+      transform: scale(0.96);
+    }
+
+    .mini-btn.stamp-ok {
+      background: #174f32;
+      border-color: #3cc77f;
+      color: #d9ffeb;
+    }
+
+    .mini-btn.fix-ok {
+      background: #174563;
+      border-color: #4eb8ff;
+      color: #dbf1ff;
+    }
+
+    .mini-btn.cite-btn {
+      background: #6b1a21;
+      border-color: #ff5d67;
+      color: #ffe3e5;
+    }
+
+    /* DAILY RULES BULLETIN */
+    .bulletin-panel {
+      background: #1e2428;
+      border: 2px solid var(--crt-amber);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .bulletin-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      border-bottom: 2px dashed #4a575f;
+      padding-bottom: 8px;
+    }
+
+    .bulletin-title {
+      font-family: var(--font-crt);
+      font-size: 1.85rem;
+      color: var(--crt-amber);
+      letter-spacing: 1px;
+      margin: 0;
+    }
+
+    .bulletin-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: #b7cbd6;
+      background: #111619;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #3c4d57;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 9px;
+    }
+
+    @media (max-width: 500px) {
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rule-item {
+      padding: 9px 12px;
+      border-radius: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.98rem;
+      line-height: 1.35;
+    }
+
+    .rule-item.new-rule {
+      background: linear-gradient(90deg, rgba(255, 190, 59, 0.18), rgba(255, 190, 59, 0.06));
+      border: 2px solid #ffbe3b;
+      color: #fffaf0;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(255, 190, 59, 0.16);
+    }
+
+    .rule-item.old-rule {
+      background: rgba(16, 22, 26, 0.72);
+      border: 1px solid #3b4952;
+      color: #a9bbc7;
+      font-weight: 500;
+    }
+
+    .rule-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .rule-badge.new {
+      background: #ffbe3b;
+      color: #161206;
+      animation: pulseNew 1.8s infinite;
+    }
+
+    .rule-badge.old {
+      background: #2b3840;
+      color: #8ea4b3;
+      border: 1px solid #485a66;
+    }
+
+    @keyframes pulseNew {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 190, 59, 0.65); }
+      50% { box-shadow: 0 0 0 6px rgba(255, 190, 59, 0); }
+    }
+
+    /* TIMER BAR (MODE 1) */
+    .timer-bar {
+      background: #10181c;
+      border: 2px solid #355a66;
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .timer-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .crt-clock {
+      font-family: var(--font-crt);
+      font-size: 3.1rem;
+      line-height: 1;
+      background: var(--crt-bg);
+      color: var(--crt-green);
+      border: 3px solid #2b6345;
+      padding: 6px 20px;
+      border-radius: 6px;
+      letter-spacing: 3px;
+      text-shadow: 0 0 12px rgba(74, 246, 155, 0.55);
+      min-width: 145px;
+      text-align: center;
+    }
+
+    .crt-clock.warning {
+      color: var(--crt-amber);
+      border-color: #9e741c;
+      text-shadow: 0 0 12px rgba(255, 190, 59, 0.55);
+    }
+
+    .crt-clock.urgent {
+      color: var(--crt-red);
+      border-color: #b0282e;
+      text-shadow: 0 0 14px rgba(255, 77, 77, 0.7);
+      animation: blinkClock 0.8s infinite;
+    }
+
+    @keyframes blinkClock {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .timer-info h3 {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: #d6e7f0;
+    }
+
+    .timer-info p {
+      margin: 3px 0 0;
+      font-size: 0.9rem;
+      color: #90a9b8;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* MODE 1: 3 PASSENGERS SIDE BY SIDE */
+    .passengers-trio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1180px) {
+      .passengers-trio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .desk-slot {
+      background: #222a30;
+      border: 2px solid #495963;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .desk-slot:hover {
+      border-color: var(--crt-amber);
+    }
+
+    .slot-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: #9cb3c2;
+    }
+
+    .slot-status-pill {
+      padding: 2px 9px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .slot-status-pill.pending {
+      background: #303d45;
+      color: #d1e1eb;
+    }
+
+    .slot-status-pill.approved {
+      background: #145c34;
+      color: #9cffc8;
+      border: 1px solid #3ce087;
+    }
+
+    .slot-status-pill.denied {
+      background: #6e181e;
+      color: #ffb8bc;
+      border: 1px solid #ff5c66;
+    }
+
+    /* PASSPORT DOCUMENT */
+    .passport-doc {
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(circle at 88% 82%, rgba(163, 134, 78, 0.16), transparent 45%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(190, 170, 125, 0.15) 100%);
+      color: var(--paper-ink);
+      border: 3px solid #9e8d67;
+      border-radius: 6px;
+      padding: 12px;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(133, 114, 75, 0.35);
+    }
+
+    .doc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #8a7852;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #4f4228;
+      text-transform: uppercase;
+    }
+
+    .passport-body {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .portrait-frame {
+      width: 92px;
+      height: 104px;
+      flex-shrink: 0;
+      background: #d7ccb1;
+      border: 2px solid #6b5d40;
+      border-radius: 4px;
+      padding: 3px;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-mode .portrait-frame {
+      width: 132px;
+      height: 148px;
+    }
+
+    .portrait-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .doc-fields {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .doc-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      border-bottom: 1px dotted #a69571;
+      padding-bottom: 3px;
+      font-size: 1rem;
+    }
+
+    .detail-mode .doc-row {
+      font-size: 1.24rem;
+      padding-bottom: 5px;
+    }
+
+    .doc-label {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #5c4e33;
+      text-transform: uppercase;
+      min-width: 62px;
+      font-weight: 700;
+    }
+
+    .detail-mode .doc-label {
+      font-size: 0.96rem;
+      min-width: 82px;
+    }
+
+    .doc-val {
+      font-family: var(--font-read);
+      font-weight: 800;
+      color: #14120e;
+    }
+
+    /* ENTRY CARD DOCUMENT */
+    .entry-card-doc {
+      background: var(--card-bg);
+      color: var(--card-ink);
+      border: 2px solid #7598ab;
+      border-left: 7px solid #2b6482;
+      border-radius: 5px;
+      padding: 10px 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+    }
+
+    .entry-card-doc .doc-header {
+      border-bottom-color: #7c9dad;
+      color: #1f4c63;
+      margin-bottom: 7px;
+    }
+
+    .entry-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+    }
+
+    .entry-card-doc .doc-row {
+      border-bottom-color: #9cb5c2;
+      font-size: 0.96rem;
+    }
+
+    .detail-mode .entry-card-doc .doc-row {
+      font-size: 1.18rem;
+    }
+
+    .entry-card-doc .doc-label {
+      color: #2b556b;
+      min-width: 56px;
+    }
+
+    /* X-RAY LUGGAGE SCANNER */
+    .xray-box {
+      background-color: var(--xray-bg);
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(92, 242, 255, 0.06) 0px,
+        rgba(92, 242, 255, 0.06) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      border: 2px solid #1e7d91;
+      border-radius: 6px;
+      padding: 10px 12px;
+      box-shadow: inset 0 0 18px rgba(0, 210, 255, 0.14);
+    }
+
+    .xray-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #4bd8e6;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .xray-content {
+      font-family: var(--font-read);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #c8fbff;
+      line-height: 1.4;
+      letter-spacing: 0.2px;
+    }
+
+    .detail-mode .xray-content {
+      font-size: 1.38rem;
+    }
+
+    /* DECLARATION / VIP NOTE */
+    .declaration-box {
+      background: #f8f6ee;
+      color: #14191d;
+      border: 2px solid #8a959c;
+      border-radius: 6px;
+      padding: 12px 14px;
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .declaration-box.vip-note {
+      background: linear-gradient(135deg, #fff9e3 0%, #f7e7b4 100%);
+      border: 2px solid #c9971c;
+    }
+
+    .declaration-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #52616b;
+      margin-bottom: 6px;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .declaration-box.vip-note .declaration-label {
+      color: #825b06;
+    }
+
+    .declaration-text {
+      font-family: var(--font-read);
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #111518;
+    }
+
+    .detail-mode .declaration-text {
+      font-size: 1.6rem;
+      line-height: 1.5;
+    }
+
+    /* ERROR HIGHLIGHTING AFTER REVEAL */
+    .err-mark {
+      background: #ffd6d8;
+      color: #a80d14;
+      border-bottom: 3px solid #d91c24;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 800;
+      box-shadow: 0 0 0 2px rgba(217, 28, 36, 0.25);
+    }
+
+    .xray-box .err-mark {
+      background: #6e1017;
+      color: #ffccd0;
+      border-bottom: 3px solid #ff4d57;
+    }
+
+    .field-err {
+      background: #ffd4d6 !important;
+      color: #a10e15 !important;
+      border: 2px solid #d91c24 !important;
+      border-radius: 4px;
+      padding: 1px 6px !important;
+      animation: errPulse 1.2s ease-in-out 2;
+    }
+
+    @keyframes errPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* RUBBER STAMP OVERLAY */
+    .stamp-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+      font-family: var(--font-mono);
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      padding: 6px 18px;
+      border: 6px double;
+      border-radius: 8px;
+      text-transform: uppercase;
+      pointer-events: none;
+      z-index: 25;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      animation: stampSlam 0.26s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    .detail-mode .stamp-overlay {
+      font-size: 3.6rem;
+      padding: 10px 28px;
+      border-width: 8px;
+    }
+
+    .stamp-overlay.approved {
+      color: var(--stamp-green);
+      border-color: var(--stamp-green);
+      background: rgba(235, 255, 242, 0.92);
+    }
+
+    .stamp-overlay.denied {
+      color: var(--stamp-red);
+      border-color: var(--stamp-red);
+      background: rgba(255, 236, 238, 0.93);
+    }
+
+    @keyframes stampSlam {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(-24deg) scale(2.4);
+      }
+      70% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(-11deg) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+      }
+    }
+
+    /* MODE 2: DETAIL INSPECTION VIEW */
+    .inspection-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: #1a2126;
+      border: 2px solid #445560;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .passenger-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .p-pill {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 2px solid #4f616d;
+      background: #263038;
+      color: #cedde6;
+      cursor: pointer;
+    }
+
+    .p-pill.active {
+      background: #1f5c80;
+      border-color: #66ccff;
+      color: #ffffff;
+    }
+
+    .p-pill.stamped-ok {
+      border-color: #35c476;
+    }
+
+    .p-pill.stamped-no {
+      border-color: #f04853;
+    }
+
+    .detail-card-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .detail-desk {
+      background: #21292f;
+      border: 3px solid #556672;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .detail-docs-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .detail-docs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-left-col,
+    .detail-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .verdict-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0 8px;
+    }
+
+    .stamp-trigger-btn {
+      font-family: var(--font-crt);
+      font-size: 2.1rem;
+      letter-spacing: 2px;
+      padding: 12px 34px;
+      background: linear-gradient(180deg, #b82931 0%, #82171e 100%);
+      border: 3px solid #ff878e;
+      color: #ffffff;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #4d0c10, 0 10px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.08s ease;
+    }
+
+    .stamp-trigger-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .stamp-trigger-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #4d0c10;
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      border-radius: 8px;
+      padding: 16px 20px;
+      border: 3px solid;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .explanation-box.approved {
+      background: #102e1e;
+      border-color: #3ce087;
+      color: #e4fff0;
+    }
+
+    .explanation-box.denied {
+      background: #331317;
+      border-color: #ff5964;
+      color: #ffebed;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .explanation-header {
+      font-family: var(--font-crt);
+      font-size: 2rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .explanation-text {
+      font-size: 1.24rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .corrections-list {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 6px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .corrections-list li {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .fix-arrow {
+      color: var(--crt-amber);
+      margin: 0 8px;
+    }
+
+    .fix-good {
+      color: #6bffb0;
+      background: rgba(45, 160, 95, 0.22);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .fix-bad {
+      color: #ff949a;
+      text-decoration: line-through;
+      background: rgba(200, 40, 50, 0.22);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* INLINE QUICK SCORE BAR IN INSPECTION MODE */
+    .quick-score-strip {
+      margin-top: 18px;
+      background: #171e23;
+      border: 2px dashed #4f6370;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .quick-score-title {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--crt-amber);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    /* END OF DAY REPORT */
+    .report-panel {
+      max-width: 860px;
+      margin: 18px auto;
+      background: #1d252b;
+      border: 3px solid var(--crt-amber);
+      border-radius: 10px;
+      padding: 26px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .report-title {
+      font-family: var(--font-crt);
+      font-size: 2.9rem;
+      color: var(--crt-amber);
+      text-align: center;
+      margin: 0 0 6px;
+      letter-spacing: 2px;
+    }
+
+    .report-sub {
+      text-align: center;
+      font-family: var(--font-mono);
+      color: #b4c8d4;
+      margin-bottom: 20px;
+    }
+
+    .standings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .standing-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #13191d;
+      border: 2px solid #3c4d57;
+      border-radius: 8px;
+      padding: 12px 18px;
+    }
+
+    .standing-row.rank-1 {
+      border-color: #ffbe3b;
+      background: linear-gradient(90deg, rgba(255, 190, 59, 0.14), #13191d);
+    }
+
+    .standing-pos {
+      font-family: var(--font-crt);
+      font-size: 2rem;
+      color: var(--crt-amber);
+      min-width: 44px;
+    }
+
+    .standing-name {
+      flex: 1;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .standing-credits {
+      font-family: var(--font-crt);
+      font-size: 2.1rem;
+      color: var(--crt-green);
+      background: var(--crt-bg);
+      padding: 2px 14px;
+      border-radius: 5px;
+      border: 1px solid #2b6345;
+    }
+
+    /* ==================== PHASE 3: PROMOTION CEREMONY ==================== */
+    .ceremony-wrap {
+      max-width: 1040px;
+      margin: 10px auto 0;
+    }
+
+    .ceremony-header {
+      background: linear-gradient(135deg, #241f14 0%, #1d272e 100%);
+      border: 3px solid var(--crt-amber);
+      border-radius: 10px;
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .ceremony-header h1 {
+      font-family: var(--font-crt);
+      font-size: 3.4rem;
+      color: var(--crt-amber);
+      margin: 0;
+      letter-spacing: 2.5px;
+      text-shadow: 0 0 18px rgba(255, 190, 59, 0.4);
+    }
+
+    .ceremony-header p {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: #d6e4ec;
+      margin: 8px 0 0;
+    }
+
+    .promotion-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .promo-card {
+      background: #1f272d;
+      border: 3px solid #4d5f6b;
+      border-radius: 10px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .promo-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .promo-card.tier-chief {
+      border-color: #ffbe3b;
+      background: linear-gradient(135deg, #2b2517 0%, #1d262b 100%);
+      box-shadow: 0 0 22px rgba(255, 190, 59, 0.22);
+    }
+
+    .promo-card.tier-senior {
+      border-color: #4af69b;
+      background: linear-gradient(135deg, #162922 0%, #1d262b 100%);
+    }
+
+    .promo-card.tier-shredder {
+      border-color: #d94a54;
+      background: linear-gradient(135deg, #2b181b 0%, #1d252a 100%);
+    }
+
+    .promo-medal {
+      font-size: 3rem;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #12171a;
+      border: 2px solid #596c78;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .promo-rank-title {
+      font-family: var(--font-crt);
+      font-size: 2.1rem;
+      letter-spacing: 1px;
+      margin: 2px 0;
+    }
+
+    .tier-chief .promo-rank-title { color: #ffcf5c; }
+    .tier-senior .promo-rank-title { color: #69f5ac; }
+    .tier-shredder .promo-rank-title { color: #ff7a82; }
+
+    .promo-team-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .promo-quote {
+      font-size: 1rem;
+      color: #cad8e0;
+      margin-top: 4px;
+    }
+
+    /* ALL 12 RECAP SECTION */
+    .recap-section {
+      margin-top: 24px;
+      background: #1a2126;
+      border: 2px solid #4e616e;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .recap-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.96rem;
+    }
+
+    .recap-table th,
+    .recap-table td {
+      border: 1px solid #3c4c57;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .recap-table th {
+      background: #12171b;
+      font-family: var(--font-mono);
+      color: var(--crt-amber);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .recap-table tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    /* ==================== DOT-MATRIX CITATION PRINTER TOAST ==================== */
+    #citation-printer-stack {
+      position: fixed;
+      right: 22px;
+      bottom: 18px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 12px;
+      pointer-events: none;
+      max-width: 340px;
+      width: calc(100vw - 36px);
+    }
+
+    .citation-slip {
+      pointer-events: auto;
+      background: var(--citation-bg);
+      color: #241819;
+      font-family: var(--font-mono);
+      border: 2px solid #b59a5a;
+      border-top: 6px dashed var(--citation-pink);
+      border-bottom: 6px dashed #b59a5a;
+      padding: 12px 15px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      animation: printSlideUp 0.45s steps(7, end);
+      position: relative;
+    }
+
+    @keyframes printSlideUp {
+      0% {
+        transform: translateY(120px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .citation-header {
+      background: var(--citation-pink);
+      color: #fff8e6;
+      padding: 4px 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .citation-body {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      border-bottom: 1px dashed #8a7343;
+      padding-bottom: 7px;
+      margin-bottom: 7px;
+    }
+
+    .citation-penalty {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      color: #b81423;
+      font-size: 1.05rem;
+    }
+
+    /* CONFETTI CANVAS */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9000;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" class="hidden"></canvas>
+  <div id="citation-printer-stack"></div>
+
+  <!-- TOP HEADER BAR -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="emblem">🛂</div>
+      <div>
+        <div class="brand-title">PAPERS, PLEASE: GALACTIC BORDER CHECKPOINT</div>
+        <div class="brand-sub">Ministry of Galactic Admission • Earth Sector 7G • English Grammar Customs</div>
+      </div>
+    </div>
+    <div class="top-controls">
+      <button id="sound-toggle-btn" class="btn" title="Zapnout/vypnout zvuky">🔊 Zvuk: ZAP</button>
+      <button id="go-ceremony-btn" class="btn btn-amber hidden">🏆 Ukončit směny a povýšit celníky</button>
+      <button id="reset-credits-btn" class="btn hidden">💰 Resetovat kredity</button>
+      <button id="lobby-btn" class="btn btn-danger">🔄 Nová hra / Lobby</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== PHASE 1: LOBBY ==================== -->
+    <section id="phase-lobby" class="lobby-wrap">
+      <div class="ministry-banner">
+        <div class="ministry-stamp-decor">FORM M.O.A. 2084-EN</div>
+        <h1>MINISTRY OF GALACTIC ADMISSION</h1>
+        <p>Vítejte na zaškolení galaktických celníků! Zkontrolujte doklady, odhalte chyby v angličtině a chraňte planetu Zemi.</p>
+      </div>
+
+      <div class="lobby-grid">
+        <!-- Booth Configuration -->
+        <div class="steel-panel">
+          <h2 class="panel-title">
+            <span>🏛️ Konfigurace celních přepážek</span>
+            <span style="font-size:0.82rem;color:#99b3c2;">2–6 přepážek</span>
+          </h2>
+
+          <div class="booth-count-row">
+            <div>
+              <strong>Počet přepážek (dvojic / týmů):</strong>
+              <div style="font-size:0.85rem;color:#9bb0bd;">Výchozí nastavení pro třídu: 4 přepážky</div>
+            </div>
+            <div class="booth-count-controls">
+              <button id="booth-minus-btn" class="btn">➖</button>
+              <div id="booth-count-display" class="crt-pill">4</div>
+              <button id="booth-plus-btn" class="btn">➕</button>
+            </div>
+          </div>
+
+          <div id="lobby-booths-container" class="booth-inputs-grid"></div>
+
+          <div class="booth-count-row" style="margin-bottom:0;">
+            <div>
+              <strong>Startovní rozpočet každé přepážky:</strong>
+              <div style="font-size:0.85rem;color:#9bb0bd;">Doporučeno: 50 Credits</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input id="starting-credits-input" type="number" class="credits-input" style="width:100px;text-align:center;" value="50" min="0" max="500" step="10" />
+              <span style="font-family:var(--font-mono);color:var(--crt-green);font-weight:700;">CREDITS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scoring Board -->
+        <div class="steel-panel">
+          <h2 class="panel-title">
+            <span>⚖️ Oficiální tabule bodování</span>
+            <span style="font-size:0.82rem;color:#99b3c2;">PRO ŽÁKY</span>
+          </h2>
+
+          <div class="scoring-board">
+            <div class="score-rule-card good">
+              <div class="score-rule-text">
+                ✅ Správné razítko (APPROVED / DENIED)
+                <small>Dvojice správně rozhodla, zda mimozemšťana pustit na Zemi.</small>
+              </div>
+              <div class="score-badge plus">+10 Credits</div>
+            </div>
+
+            <div class="score-rule-card good">
+              <div class="score-rule-text">
+                ✍️ Správný důvod / oprava angličtiny
+                <small>Správně napsané porušené pravidlo nebo opravená věta v angličtině.</small>
+              </div>
+              <div class="score-badge plus">+10 Credits</div>
+            </div>
+
+            <div class="score-rule-card bad">
+              <div class="score-rule-text">
+                ⚠️ M.O.A. CITATION (Pokuta za chybu celníka)
+                <small>Špatné razítko – pustili jste padělatele nebo zamítli nevinného!</small>
+              </div>
+              <div class="score-badge minus">-10 Credits</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;padding:10px 12px;background:#13191d;border-left:4px solid var(--crt-amber);font-size:0.9rem;color:#c3d4de;line-height:1.45;">
+            <strong>Průběh směny (4 dny • 12 cestujících):</strong><br/>
+            Každý den přibývají nová pravidla (stará stále platí!). Nejprve 4–5 minut tiché práce v lavici, poté společné razítkování a bodování.
+          </div>
+        </div>
+      </div>
+
+      <div class="lobby-actions">
+        <button id="resume-shift-btn" class="btn btn-blue btn-lg hidden">▶️ POKRAČOVAT V ROZEHRANÉ SMĚNĚ</button>
+        <button id="start-shift-btn" class="btn btn-primary btn-lg">🛂 ZAČÍT SMĚNU: DAY 1</button>
+      </div>
+    </section>
+
+    <!-- ==================== PHASE 2: GAME SCREEN ==================== -->
+    <section id="phase-game" class="hidden">
+      <!-- Day Selector & Mode Switch -->
+      <div class="day-nav-strip">
+        <div id="day-tabs-container" class="day-tabs"></div>
+        <div class="mode-switch-group">
+          <button id="mode-trio-btn" class="btn">📋 Režim 1: Všichni 3 (Práce v lavici)</button>
+          <button id="mode-inspect-btn" class="btn btn-amber">🔍 Režim 2: Kontrola směny</button>
+          <button id="end-day-report-btn" class="btn btn-primary">📊 Ukončit den</button>
+        </div>
+      </div>
+
+      <!-- Top Scoreboard -->
+      <div id="top-scoreboard" class="scoreboard-grid"></div>
+
+      <!-- Daily Rules Bulletin -->
+      <div class="bulletin-panel">
+        <div class="bulletin-header">
+          <h2 id="bulletin-title" class="bulletin-title">📜 DAILY RULES BULLETIN — DAY 1</h2>
+          <div id="bulletin-subtitle" class="bulletin-subtitle">GRAMATIKA: am/is/are, a/an</div>
+        </div>
+        <div id="rules-grid" class="rules-grid"></div>
+      </div>
+
+      <!-- MODE 1: SILENT WORK (ALL 3 PASSENGERS + TIMER) -->
+      <div id="workspace-trio">
+        <div class="timer-bar">
+          <div class="timer-left">
+            <div id="crt-timer" class="crt-clock">04:00</div>
+            <div class="timer-info">
+              <h3 id="timer-heading">TICHÁ PRÁCE V LAVICI — POROVNEJTE VŠECHNY 3 CESTUJÍCÍ</h3>
+              <p>Dvojice si na papír píší verdikt (APPROVED / DENIED) a opravu angličtiny. Kliknutím na kartu přejdete k detailu.</p>
+            </div>
+          </div>
+          <div class="timer-controls">
+            <button id="timer-start-btn" class="btn btn-primary">▶️ Start</button>
+            <button id="timer-pause-btn" class="btn">⏸️ Pauza</button>
+            <button id="timer-plus-btn" class="btn">+1 min</button>
+            <button id="timer-reset-btn" class="btn">🔄 Reset</button>
+            <button id="timer-to-inspect-btn" class="btn btn-amber">⏩ Přejít ke kontrole</button>
+          </div>
+        </div>
+
+        <div id="passengers-trio-grid" class="passengers-trio-grid"></div>
+      </div>
+
+      <!-- MODE 2: INSPECTION & STAMPING -->
+      <div id="workspace-inspect" class="hidden detail-mode">
+        <div class="inspection-nav">
+          <div id="inspect-passenger-pills" class="passenger-pills"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="prev-passenger-btn" class="btn">⬅️ Předchozí</button>
+            <button id="next-passenger-btn" class="btn btn-blue">Další cestující ➡️</button>
+          </div>
+        </div>
+
+        <div class="detail-card-wrap">
+          <div id="detail-passenger-container" class="detail-desk"></div>
+        </div>
+      </div>
+
+      <!-- END OF DAY REPORT VIEW -->
+      <div id="workspace-report" class="hidden">
+        <div id="end-of-day-report-container" class="report-panel"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PHASE 3: PROMOTION CEREMONY ==================== -->
+    <section id="phase-ceremony" class="ceremony-wrap hidden">
+      <div class="ceremony-header">
+        <h1>🎖️ OFFICIAL MINISTRY PROMOTION CEREMONY 🎖️</h1>
+        <p>Slavnostní vyhlášení výsledků všech 4 směn na Galaktické hraniční přepážce</p>
+      </div>
+
+      <div id="promotion-cards-container" class="promotion-cards"></div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:20px;">
+        <button id="toggle-recap-btn" class="btn btn-blue btn-lg">📋 Přehled všech 12 cestujících a gramatických chyb</button>
+        <button id="back-to-game-btn" class="btn btn-lg">⬅️ Zpět na přepážku</button>
+        <button id="ceremony-new-game-btn" class="btn btn-primary btn-lg">🔄 Nová hra / Lobby</button>
+      </div>
+
+      <div id="all-recap-section" class="recap-section hidden">
+        <h2 class="panel-title">
+          <span>📋 Kompletní rekapitulace: Všech 12 cestujících a gramatické chyby</span>
+          <span style="font-size:0.85rem;color:#9bb0bd;">DAY 1 – DAY 4</span>
+        </h2>
+        <div style="overflow-x:auto;">
+          <table class="recap-table">
+            <thead>
+              <tr>
+                <th>Den</th>
+                <th>Cestující</th>
+                <th>Verdikt</th>
+                <th>Klíčové doklady & věta</th>
+                <th>Vysvětlení a správná oprava</th>
+              </tr>
+            </thead>
+            <tbody id="recap-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. COMPLETE DATABASE: 4 DAYS, 10 CUMULATIVE RULES, 12 PASSENGERS
+    ========================================================================= */
+    const RULES_DB = [
+      { id: 1, day: 1, label: 'RULE 1', text: 'NO visitors from Planet Mars! (Zákaz vstupu z Marsu.)' },
+      { id: 2, day: 1, label: 'RULE 2', text: 'Visitor must be 10 years old or older (10+). (Věk minimálně 10 let.)' },
+      { id: 3, day: 1, label: 'RULE 3 (GRAMMAR)', text: 'Check am / is / are and a / an! Any grammar mistake = FAKE (DENIED)!' },
+      { id: 4, day: 2, label: 'RULE 4 (MATCH CHECK)', text: 'Name, Planet, and Eyes on PASSPORT must be the SAME as on ENTRY CARD!' },
+      { id: 5, day: 2, label: 'RULE 5 (LUGGAGE)', text: 'NO animals in the bag (cat, dog, spider, snake, frog)!' },
+      { id: 6, day: 2, label: 'RULE 6 (GRAMMAR)', text: 'Check have got / has got and plural nouns (two cats, three boxes)!' },
+      { id: 7, day: 3, label: 'RULE 7 (STAY LIMIT)', text: 'Maximum stay on Earth is 7 days (1–7 days).' },
+      { id: 8, day: 3, label: 'RULE 8 (GRAMMAR)', text: 'Check Present Simple (he likes, she doesn\'t like) and can / can\'t (bez "to" a bez "-s")!' },
+      { id: 9, day: 4, label: 'RULE 9 (VIP TICKET)', text: 'Every VIP traveler must have a Golden Ticket in their bag!' },
+      { id: 10, day: 4, label: 'RULE 10 (GRAMMAR)', text: 'Check There is / There are and was / were!' }
+    ];
+
+    const DAYS_DB = [
+      {
+        day: 1,
+        title: 'DAY 1: ZÁKLADNÍ PASOVÁ KONTROLA',
+        grammarFocus: 'am / is / are, a / an',
+        durationSec: 240,
+        passengers: [
+          {
+            id: '1.1',
+            name: 'Zorg',
+            avatarKey: 'zorg',
+            passport: { name: 'Zorg', planet: 'Venus', age: 12 },
+            entryCard: null,
+            bag: 'an apple, a blue book',
+            declarationLabel: 'CUSTOMS DECLARATION',
+            declaration: 'I am very happy to visit Earth.',
+            isVip: false,
+            verdict: 'APPROVED',
+            explanation: 'Věk 12, planeta Venus, "an apple", "I am" – vše je na 100 % v pořádku!',
+            errorHighlights: { passportFields: [], entryFields: [], bagTerms: [], declTerms: [] },
+            corrections: []
+          },
+          {
+            id: '1.2',
+            name: 'Luna',
+            avatarKey: 'luna',
+            passport: { name: 'Luna', planet: 'Jupiter', age: 11 },
+            entryCard: null,
+            bag: 'a orange, two pens',
+            declarationLabel: 'CUSTOMS DECLARATION',
+            declaration: 'My brother are on the spaceship.',
+            isVip: false,
+            verdict: 'DENIED',
+            explanation: '2 gramatické chyby! V kufru: "a orange" -> "an orange". V prohlášení: "My brother are" -> "My brother is".',
+            errorHighlights: {
+              passportFields: [],
+              entryFields: [],
+              bagTerms: ['a orange'],
+              declTerms: ['My brother are']
+            },
+            corrections: [
+              { bad: 'a orange', good: 'an orange', note: 'Rule 3 (a / an před samohláskou)' },
+              { bad: 'My brother are', good: 'My brother is', note: 'Rule 3 (jednotné číslo = is)' }
+            ]
+          },
+          {
+            id: '1.3',
+            name: 'Rex',
+            avatarKey: 'rex',
+            passport: { name: 'Rex', planet: 'Saturn', age: 9 },
+            entryCard: null,
+            bag: 'an umbrella, a hat',
+            declarationLabel: 'CUSTOMS DECLARATION',
+            declaration: 'I is a friendly tourist.',
+            isVip: false,
+            verdict: 'DENIED',
+            explanation: 'Porušení Rule 2 (věk je jen 9 let, limit je 10+) + gramatická chyba: "I is" -> "I am".',
+            errorHighlights: {
+              passportFields: ['age'],
+              entryFields: [],
+              bagTerms: [],
+              declTerms: ['I is']
+            },
+            corrections: [
+              { bad: 'Age: 9', good: 'Limit 10+', note: 'Porušení Rule 2 (příliš mladý)' },
+              { bad: 'I is', good: 'I am', note: 'Rule 3 (sloveso to be)' }
+            ]
+          }
+        ]
+      },
+      {
+        day: 2,
+        title: 'DAY 2: DVOJITÁ KONTROLA DOKLADŮ A ZAVAZADEL',
+        grammarFocus: 'have got / has got, plurals',
+        durationSec: 300,
+        passengers: [
+          {
+            id: '2.1',
+            name: 'Dr. Krok',
+            avatarKey: 'drkrok',
+            passport: { name: 'Dr. Krok', planet: 'Pluto', eyes: 3 },
+            entryCard: { name: 'Dr. Krok', planet: 'Pluto', eyes: 3 },
+            bag: 'three books, a little spider',
+            declarationLabel: 'CUSTOMS DECLARATION',
+            declaration: 'I have got three green eyes.',
+            isVip: false,
+            verdict: 'DENIED',
+            explanation: 'Porušení Rule 5 – v zavazadle pašuje zvíře ("a little spider")!',
+            errorHighlights: {
+              passportFields: [],
+              entryFields: [],
+              bagTerms: ['a little spider'],
+              declTerms: []
+            },
+            corrections: [
+              { bad: 'a little spider', good: 'NO ANIMALS IN BAG!', note: 'Porušení Rule 5 (pašování zvířete)' }
+            ]
+          },
+          {
+            id: '2.2',
+            name: 'Bella',
+            avatarKey: 'bella',
+            passport: { name: 'Bella', planet: 'Mercury', eyes: 2 },
+            entryCard: { name: 'Bella', planet: 'Venus', eyes: 2 },
+            bag: 'two sandwich, a map',
+            declarationLabel: 'CUSTOMS DECLARATION',
+            declaration: 'My sister have got a fast spaceship.',
+            isVip: false,
+            verdict: 'DENIED',
+            explanation: 'Neshoda planet (Rule 4: Mercury vs. Venus) + 2 gramatické chyby: "two sandwich" -> "two sandwiches"; "My sister have got" -> "My sister has got".',
+            errorHighlights: {
+              passportFields: ['planet'],
+              entryFields: ['planet'],
+              bagTerms: ['two sandwich'],
+              declTerms: ['My sister have got']
+            },
+            corrections: [
+              { bad: 'Mercury vs. Venus', good: 'Doklady musí sedět!', note: 'Porušení Rule 4 (Match Check)' },
+              { bad: 'two sandwich', good: 'two sandwiches', note: 'Rule 6 (množné číslo -es)' },
+              { bad: 'My sister have got', good: 'My sister has got', note: 'Rule 6 (3. osoba = has got)' }
+            ]
+          },
+          {
+            id: '2.3',
+            name: 'Nova',
+            avatarKey: 'nova',
+            passport: { name: 'Nova', planet: 'Moon', eyes: 4 },
+            entryCard: { name: 'Nova', planet: 'Moon', eyes: 4 },
+            bag: 'two watches, an ice cream',
+            declarationLabel: 'CUSTOMS DECLARATION',
+            declaration: 'My friend has got a blue dress.',
+            isVip: false,
+            verdict: 'APPROVED',
+            explanation: 'Chyták pro pozorné celníky! Doklady přesně sedí a gramatika ("two watches", "an ice cream", "My friend has got") je bez jediné chyby!',
+            errorHighlights: { passportFields: [], entryFields: [], bagTerms: [], declTerms: [] },
+            corrections: []
+          }
+        ]
+      },
+      {
+        day: 3,
+        title: 'DAY 3: CELNÍ PROHLÁŠENÍ A DÉLKA POBYTU',
+        grammarFocus: 'Present Simple, can / can\'t',
+        durationSec: 300,
+        passengers: [
+          {
+            id: '3.1',
+            name: 'Captain Blob',
+            avatarKey: 'blob',
+            passport: { name: 'Captain Blob', planet: 'Neptune', eyes: 2 },
+            entryCard: { name: 'Captain Blob', planet: 'Neptune', eyes: 2, stay: '5 days' },
+            bag: null,
+            declarationLabel: 'CUSTOMS DECLARATION',
+            declaration: 'Every day, my robot clean the ship. I can to fly very fast.',
+            isVip: false,
+            verdict: 'DENIED',
+            explanation: '2 gramatické chyby! "my robot clean" -> "my robot cleans" (3. osoba -s); "I can to fly" -> "I can fly" (po can se nepíše "to").',
+            errorHighlights: {
+              passportFields: [],
+              entryFields: [],
+              bagTerms: [],
+              declTerms: ['my robot clean', 'I can to fly']
+            },
+            corrections: [
+              { bad: 'my robot clean', good: 'my robot cleans', note: 'Rule 8 (Present Simple, 3. osoba -s)' },
+              { bad: 'I can to fly', good: 'I can fly', note: 'Rule 8 (po can bez "to")' }
+            ]
+          },
+          {
+            id: '3.2',
+            name: 'Lady Zina',
+            avatarKey: 'zina',
+            passport: { name: 'Lady Zina', planet: 'Uranus', eyes: 3 },
+            entryCard: { name: 'Lady Zina', planet: 'Uranus', eyes: 3, stay: '10 days' },
+            bag: null,
+            declarationLabel: 'CUSTOMS DECLARATION',
+            declaration: 'I doesn\'t like rain. I love sunny holidays on Earth!',
+            isVip: false,
+            verdict: 'DENIED',
+            explanation: 'Porušení Rule 7 (pobyt je 10 days, povoleno je max. 7 days) + gramatická chyba: "I doesn\'t like" -> "I don\'t like".',
+            errorHighlights: {
+              passportFields: [],
+              entryFields: ['stay'],
+              bagTerms: [],
+              declTerms: ['I doesn\'t like']
+            },
+            corrections: [
+              { bad: 'Stay: 10 days', good: 'Max. 7 days (1–7)', note: 'Porušení Rule 7 (délka pobytu)' },
+              { bad: 'I doesn\'t like', good: 'I don\'t like', note: 'Rule 8 (zápor u "I" = don\'t)' }
+            ]
+          },
+          {
+            id: '3.3',
+            name: 'Professor Beep',
+            avatarKey: 'beep',
+            passport: { name: 'Professor Beep', planet: 'Jupiter', eyes: 2 },
+            entryCard: { name: 'Professor Beep', planet: 'Jupiter', eyes: 2, stay: '6 days' },
+            bag: null,
+            declarationLabel: 'CUSTOMS DECLARATION',
+            declaration: 'He plays space chess every evening, and he can speak English!',
+            isVip: false,
+            verdict: 'APPROVED',
+            explanation: 'Vše perfektně sedí – pobyt 6 dní (v limitu), "he plays", "he can speak" – žádná chyba!',
+            errorHighlights: { passportFields: [], entryFields: [], bagTerms: [], declTerms: [] },
+            corrections: []
+          }
+        ]
+      },
+      {
+        day: 4,
+        title: 'DAY 4: FINÁLNÍ NOČNÍ VIP SMĚNA',
+        grammarFocus: 'There is / There are, was / were',
+        durationSec: 300,
+        passengers: [
+          {
+            id: '4.1',
+            name: 'King Giga',
+            avatarKey: 'giga',
+            passport: { name: 'King Giga', planet: 'Saturn', eyes: 4 },
+            entryCard: { name: 'King Giga', planet: 'Saturn', eyes: 4, stay: '3 days' },
+            bag: '🎫 Golden Ticket (VIP SCAN: DETECTED)',
+            declarationLabel: '⭐ VIP TRAVELER NOTE',
+            declaration: 'Yesterday, I were on the Moon. There is two Golden Tickets in my pocket.',
+            isVip: true,
+            verdict: 'DENIED',
+            explanation: '2 gramatické chyby! "I were" -> "I was"; "There is two Golden Tickets" -> "There are two Golden Tickets".',
+            errorHighlights: {
+              passportFields: [],
+              entryFields: [],
+              bagTerms: [],
+              declTerms: ['I were', 'There is two Golden Tickets']
+            },
+            corrections: [
+              { bad: 'I were', good: 'I was', note: 'Rule 10 (minulý čas: I was)' },
+              { bad: 'There is two Golden Tickets', good: 'There are two Golden Tickets', note: 'Rule 10 (množné číslo = There are)' }
+            ]
+          },
+          {
+            id: '4.2',
+            name: 'Princess Star',
+            avatarKey: 'star',
+            passport: { name: 'Princess Star', planet: 'Venus', eyes: 2 },
+            entryCard: { name: 'Princess Star', planet: 'Venus', eyes: 2, stay: '7 days' },
+            bag: '🎫 Golden Ticket (VIP SCAN: DETECTED)',
+            declarationLabel: '⭐ VIP TRAVELER NOTE',
+            declaration: 'Yesterday, we was in space. In my bag, there is a orange Golden Ticket.',
+            isVip: true,
+            verdict: 'DENIED',
+            explanation: '2 gramatické chyby! "we was" -> "we were"; "a orange Golden Ticket" -> "an orange Golden Ticket".',
+            errorHighlights: {
+              passportFields: [],
+              entryFields: [],
+              bagTerms: [],
+              declTerms: ['we was', 'a orange Golden Ticket']
+            },
+            corrections: [
+              { bad: 'we was', good: 'we were', note: 'Rule 10 (množné číslo: we were)' },
+              { bad: 'a orange Golden Ticket', good: 'an orange Golden Ticket', note: 'Rule 3 (an před samohláskou!)' }
+            ]
+          },
+          {
+            id: '4.3',
+            name: 'Agent Zero',
+            avatarKey: 'zero',
+            passport: { name: 'Agent Zero', planet: 'Pluto', eyes: 3 },
+            entryCard: { name: 'Agent Zero', planet: 'Pluto', eyes: 3, stay: '4 days' },
+            bag: '📚 three books, 🎫 one Golden Ticket',
+            declarationLabel: '⭐ VIP TRAVELER NOTE',
+            declaration: 'Yesterday, I was at home. There are three books and one Golden Ticket in my bag.',
+            isVip: true,
+            verdict: 'APPROVED',
+            explanation: 'Zní podezřele jako tajný agent, ale pas, pobyt 4 dny, Golden Ticket v kufru i gramatika ("I was", "There are three books...") jsou na 100 % v pořádku!',
+            errorHighlights: { passportFields: [], entryFields: [], bagTerms: [], declTerms: [] },
+            corrections: []
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       2. ORIGINAL SVG PASSPORT PORTRAITS FOR ALL 12 ALIENS
+    ========================================================================= */
+    function getAlienSVG(key) {
+      const bg = `<rect width="120" height="135" fill="#c7bea5"/>
+                  <path d="M0 100 L120 100" stroke="#b3a88d" stroke-width="1" stroke-dasharray="3,3"/>
+                  <path d="M0 70 L120 70" stroke="#b3a88d" stroke-width="1" stroke-dasharray="3,3"/>
+                  <path d="M0 40 L120 40" stroke="#b3a88d" stroke-width="1" stroke-dasharray="3,3"/>`;
+
+      const svgs = {
+        zorg: `
+          <svg viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
+            ${bg}
+            <rect x="26" y="102" width="68" height="33" rx="18" fill="#2c5f8a"/>
+            <path d="M46 102 L60 118 L74 102" fill="#e6f2fa"/>
+            <line x1="42" y1="36" x2="30" y2="14" stroke="#429e53" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="29" cy="13" r="5.5" fill="#8df576" stroke="#266331" stroke-width="2"/>
+            <line x1="78" y1="36" x2="90" y2="14" stroke="#429e53" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="91" cy="13" r="5.5" fill="#8df576" stroke="#266331" stroke-width="2"/>
+            <ellipse cx="60" cy="68" rx="34" ry="37" fill="#5ec96f" stroke="#25592e" stroke-width="3"/>
+            <ellipse cx="46" cy="63" rx="9" ry="11" fill="#ffffff" stroke="#1f3b24" stroke-width="2.5"/>
+            <circle cx="48" cy="64" r="4.5" fill="#141c16"/>
+            <circle cx="49.5" cy="62" r="1.5" fill="#fff"/>
+            <ellipse cx="74" cy="63" rx="9" ry="11" fill="#ffffff" stroke="#1f3b24" stroke-width="2.5"/>
+            <circle cx="72" cy="64" r="4.5" fill="#141c16"/>
+            <circle cx="73.5" cy="62" r="1.5" fill="#fff"/>
+            <path d="M45 84 Q60 95 75 84" fill="none" stroke="#1e4d26" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="36" cy="77" r="3.5" fill="#3fa351" opacity="0.6"/>
+            <circle cx="84" cy="77" r="3.5" fill="#3fa351" opacity="0.6"/>
+          </svg>`,
+
+        luna: `
+          <svg viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
+            ${bg}
+            <path d="M22 135 Q25 98 60 98 Q95 98 98 135 Z" fill="#5b3b8c"/>
+            <circle cx="60" cy="113" r="6" fill="#ffd95e"/>
+            <path d="M23 70 Q18 24 60 22 Q102 24 97 70 Q94 94 86 96 L34 96 Q26 94 23 70 Z" fill="#462870"/>
+            <ellipse cx="60" cy="68" rx="30" ry="33" fill="#c7a4f5" stroke="#482973" stroke-width="3"/>
+            <path d="M28 56 Q44 35 64 42 Q82 34 92 58 Q80 44 60 46 Q42 44 28 56 Z" fill="#462870"/>
+            <path d="M77 25 A10 10 0 1 0 92 38 A8 8 0 1 1 77 25 Z" fill="#ffdf6b" stroke="#87660e" stroke-width="1.5"/>
+            <ellipse cx="47" cy="66" rx="8" ry="9" fill="#ffffff" stroke="#2c1747" stroke-width="2.2"/>
+            <circle cx="48" cy="67" r="4.5" fill="#2c1747"/>
+            <circle cx="50" cy="65" r="1.6" fill="#fff"/>
+            <ellipse cx="73" cy="66" rx="8" ry="9" fill="#ffffff" stroke="#2c1747" stroke-width="2.2"/>
+            <circle cx="72" cy="67" r="4.5" fill="#2c1747"/>
+            <circle cx="74" cy="65" r="1.6" fill="#fff"/>
+            <path d="M51 84 Q60 90 69 84" fill="none" stroke="#482973" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>`,
+
+        rex: `
+          <svg viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
+            ${bg}
+            <rect x="30" y="105" width="60" height="30" rx="14" fill="#d94e34"/>
+            <ellipse cx="60" cy="119" rx="14" ry="4" fill="none" stroke="#ffe07d" stroke-width="2.2"/>
+            <circle cx="60" cy="119" r="5" fill="#ffe07d"/>
+            <polygon points="28,62 14,50 26,74" fill="#f09c3c" stroke="#7d4811" stroke-width="2.5"/>
+            <polygon points="92,62 106,50 94,74" fill="#f09c3c" stroke="#7d4811" stroke-width="2.5"/>
+            <ellipse cx="60" cy="73" rx="31" ry="30" fill="#ffae4a" stroke="#7d4811" stroke-width="3"/>
+            <path d="M29 52 Q60 22 91 52 Z" fill="#2c6db5" stroke="#183d69" stroke-width="2.5"/>
+            <rect x="26" y="49" width="76" height="8" rx="4" fill="#1f538c" stroke="#183d69" stroke-width="2"/>
+            <circle cx="47" cy="71" r="8.5" fill="#fff" stroke="#452708" stroke-width="2.2"/>
+            <circle cx="48" cy="71" r="4.2" fill="#1a1208"/>
+            <circle cx="49.5" cy="69" r="1.5" fill="#fff"/>
+            <circle cx="73" cy="71" r="8.5" fill="#fff" stroke="#452708" stroke-width="2.2"/>
+            <circle cx="72" cy="71" r="4.2" fill="#1a1208"/>
+            <circle cx="73.5" cy="69" r="1.5" fill="#fff"/>
+            <path d="M49 87 Q60 95 71 87" fill="none" stroke="#6b3b09" stroke-width="3" stroke-linecap="round"/>
+            <rect x="57" y="88" width="6" height="4" fill="#fff"/>
+          </svg>`,
+
+        drkrok: `
+          <svg viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
+            ${bg}
+            <path d="M20 135 L28 100 L92 100 L100 135 Z" fill="#eef4f7" stroke="#536875" stroke-width="2.5"/>
+            <path d="M48 100 L60 124 L72 100" fill="#246e66"/>
+            <rect x="56" y="108" width="8" height="22" fill="#a8242e"/>
+            <rect x="27" y="34" width="66" height="68" rx="26" fill="#3aa889" stroke="#1a4f40" stroke-width="3"/>
+            <circle cx="60" cy="48" r="8" fill="#d7ff99" stroke="#174538" stroke-width="2.3"/>
+            <circle cx="60" cy="48" r="3.6" fill="#133d1b"/>
+            <circle cx="42" cy="65" r="8.5" fill="#d7ff99" stroke="#174538" stroke-width="2.3"/>
+            <circle cx="43" cy="65" r="3.8" fill="#133d1b"/>
+            <circle cx="78" cy="65" r="8.5" fill="#d7ff99" stroke="#174538" stroke-width="2.3"/>
+            <circle cx="77" cy="65" r="3.8" fill="#133d1b"/>
+            <path d="M40 86 L46 82 L52 86 L60 82 L68 86 L74 82 L80 86" fill="none" stroke="#143d31" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="34" cy="48" r="2.5" fill="#25755e"/>
+            <circle cx="86" cy="48" r="2.5" fill="#25755e"/>
+          </svg>`,
+
+        bella: `
+          <svg viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
+            ${bg}
+            <path d="M24 135 Q30 100 60 100 Q90 100 96 135 Z" fill="#c93667"/>
+            <path d="M22 76 Q18 22 60 20 Q102 22 98 76 Q95 92 84 94 L36 94 Q25 92 22 76 Z" fill="#281d38"/>
+            <ellipse cx="60" cy="67" rx="29" ry="33" fill="#ff9eb5" stroke="#7d3145" stroke-width="3"/>
+            <path d="M30 50 Q55 24 90 50 Q70 38 30 50 Z" fill="#281d38"/>
+            <polygon points="24,78 27,85 20,81 28,81 21,85" fill="#ffe159"/>
+            <polygon points="96,78 99,85 92,81 100,81 93,85" fill="#ffe159"/>
+            <ellipse cx="47" cy="65" rx="8" ry="9" fill="#fff" stroke="#471825" stroke-width="2.2"/>
+            <circle cx="48" cy="65" r="4.5" fill="#2b0d19"/>
+            <circle cx="49.5" cy="63" r="1.6" fill="#fff"/>
+            <ellipse cx="73" cy="65" rx="8" ry="9" fill="#fff" stroke="#471825" stroke-width="2.2"/>
+            <circle cx="72" cy="65" r="4.5" fill="#2b0d19"/>
+            <circle cx="73.5" cy="63" r="1.6" fill="#fff"/>
+            <path d="M51 84 Q60 91 69 84" fill="none" stroke="#9e2444" stroke-width="3" stroke-linecap="round"/>
+          </svg>`,
+
+        nova: `
+          <svg viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
+            ${bg}
+            <path d="M22 135 Q28 100 60 100 Q92 100 98 135 Z" fill="#2266b8"/>
+            <path d="M44 102 Q60 116 76 102" fill="none" stroke="#9cd6ff" stroke-width="3"/>
+            <ellipse cx="60" cy="64" rx="33" ry="37" fill="#a6d5f2" stroke="#2c5d7d" stroke-width="3"/>
+            <circle cx="46" cy="52" r="6.5" fill="#fff" stroke="#1c4159" stroke-width="2"/>
+            <circle cx="46" cy="52" r="3" fill="#183f6e"/>
+            <circle cx="74" cy="52" r="6.5" fill="#fff" stroke="#1c4159" stroke-width="2"/>
+            <circle cx="74" cy="52" r="3" fill="#183f6e"/>
+            <circle cx="43" cy="69" r="7.5" fill="#fff" stroke="#1c4159" stroke-width="2"/>
+            <circle cx="44" cy="69" r="3.6" fill="#183f6e"/>
+            <circle cx="77" cy="69" r="7.5" fill="#fff" stroke="#1c4159" stroke-width="2"/>
+            <circle cx="76" cy="69" r="3.6" fill="#183f6e"/>
+            <path d="M51 86 Q60 92 69 86" fill="none" stroke="#25516e" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="60" cy="34" r="3.5" fill="#e6f7ff"/>
+          </svg>`,
+
+        blob: `
+          <svg viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
+            ${bg}
+            <path d="M18 135 Q20 96 34 86 Q28 52 60 44 Q92 52 86 86 Q100 96 102 135 Z" fill="#46c2e8" stroke="#1a637a" stroke-width="3"/>
+            <path d="M28 48 L92 48 L84 22 Q60 15 36 22 Z" fill="#1b3452" stroke="#0d1c2e" stroke-width="2.5"/>
+            <rect x="26" y="45" width="68" height="7" rx="3" fill="#0d1c2e"/>
+            <circle cx="60" cy="33" r="6" fill="#ffd24c"/>
+            <circle cx="45" cy="70" r="9" fill="#ffffff" stroke="#124454" stroke-width="2.5"/>
+            <circle cx="47" cy="70" r="4.5" fill="#0c2630"/>
+            <circle cx="75" cy="70" r="9" fill="#ffffff" stroke="#124454" stroke-width="2.5"/>
+            <circle cx="73" cy="70" r="4.5" fill="#0c2630"/>
+            <path d="M46 90 Q60 97 74 90" fill="none" stroke="#124454" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="84" cy="96" r="4" fill="#9eeeff" opacity="0.7"/>
+            <circle cx="35" cy="108" r="5" fill="#9eeeff" opacity="0.65"/>
+          </svg>`,
+
+        zina: `
+          <svg viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
+            ${bg}
+            <path d="M22 135 L32 100 L88 100 L98 135 Z" fill="#6b235a"/>
+            <circle cx="44" cy="104" r="3.5" fill="#fff7e0"/>
+            <circle cx="52" cy="107" r="3.5" fill="#fff7e0"/>
+            <circle cx="60" cy="108" r="3.5" fill="#fff7e0"/>
+            <circle cx="68" cy="107" r="3.5" fill="#fff7e0"/>
+            <circle cx="76" cy="104" r="3.5" fill="#fff7e0"/>
+            <ellipse cx="60" cy="34" rx="44" ry="11" fill="#8f2966" stroke="#451130" stroke-width="2.5"/>
+            <ellipse cx="60" cy="28" rx="22" ry="12" fill="#ad367d" stroke="#451130" stroke-width="2.5"/>
+            <ellipse cx="60" cy="70" rx="29" ry="31" fill="#d9b2e8" stroke="#5a3369" stroke-width="3"/>
+            <ellipse cx="60" cy="54" rx="7" ry="5.5" fill="#fff" stroke="#3a1c45" stroke-width="2"/>
+            <circle cx="60" cy="54" r="2.8" fill="#3a1c45"/>
+            <ellipse cx="45" cy="69" rx="7.5" ry="7" fill="#fff" stroke="#3a1c45" stroke-width="2"/>
+            <circle cx="46" cy="69" r="3.4" fill="#3a1c45"/>
+            <ellipse cx="75" cy="69" rx="7.5" ry="7" fill="#fff" stroke="#3a1c45" stroke-width="2"/>
+            <circle cx="74" cy="69" r="3.4" fill="#3a1c45"/>
+            <path d="M51 86 Q60 91 69 86" fill="none" stroke="#8a1c53" stroke-width="3" stroke-linecap="round"/>
+          </svg>`,
+
+        beep: `
+          <svg viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
+            ${bg}
+            <rect x="26" y="102" width="68" height="33" rx="8" fill="#5e717d" stroke="#263138" stroke-width="3"/>
+            <polygon points="48,108 60,115 48,122" fill="#d93b3b"/>
+            <polygon points="72,108 60,115 72,122" fill="#d93b3b"/>
+            <circle cx="60" cy="115" r="3.5" fill="#ff8f8f"/>
+            <line x1="60" y1="34" x2="60" y2="14" stroke="#2c3942" stroke-width="4"/>
+            <circle cx="60" cy="12" r="6" fill="#ff5454" stroke="#2c3942" stroke-width="2"/>
+            <rect x="24" y="34" width="72" height="64" rx="12" fill="#9eb1bd" stroke="#2c3942" stroke-width="3"/>
+            <rect x="17" y="55" width="7" height="22" rx="3" fill="#4f616e"/>
+            <rect x="96" y="55" width="7" height="22" rx="3" fill="#4f616e"/>
+            <rect x="33" y="47" width="54" height="24" rx="5" fill="#10212b" stroke="#2c3942" stroke-width="2"/>
+            <circle cx="47" cy="59" r="6.5" fill="#4af69b"/>
+            <circle cx="73" cy="59" r="6.5" fill="#4af69b"/>
+            <rect x="40" y="80" width="40" height="9" rx="3" fill="#2c3942"/>
+            <line x1="50" y1="80" x2="50" y2="89" stroke="#9eb1bd" stroke-width="2"/>
+            <line x1="60" y1="80" x2="60" y2="89" stroke="#9eb1bd" stroke-width="2"/>
+            <line x1="70" y1="80" x2="70" y2="89" stroke="#9eb1bd" stroke-width="2"/>
+          </svg>`,
+
+        giga: `
+          <svg viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
+            ${bg}
+            <path d="M16 135 L26 98 L94 98 L104 135 Z" fill="#8f1822"/>
+            <path d="M26 98 Q60 112 94 98 L98 112 Q60 124 22 112 Z" fill="#f5f0e1" stroke="#b8a882" stroke-width="2"/>
+            <ellipse cx="60" cy="72" rx="33" ry="31" fill="#e6b95c" stroke="#755312" stroke-width="3"/>
+            <polygon points="28,46 34,15 49,33 60,11 71,33 86,15 92,46" fill="#ffd23f" stroke="#7a5406" stroke-width="2.8" stroke-linejoin="round"/>
+            <circle cx="60" cy="34" r="4" fill="#d92638"/>
+            <circle cx="42" cy="36" r="3" fill="#2374d6"/>
+            <circle cx="78" cy="36" r="3" fill="#2374d6"/>
+            <circle cx="47" cy="59" r="5.5" fill="#fff" stroke="#473007" stroke-width="2"/>
+            <circle cx="47" cy="59" r="2.6" fill="#211503"/>
+            <circle cx="73" cy="59" r="5.5" fill="#fff" stroke="#473007" stroke-width="2"/>
+            <circle cx="73" cy="59" r="2.6" fill="#211503"/>
+            <circle cx="42" cy="73" r="6.5" fill="#fff" stroke="#473007" stroke-width="2"/>
+            <circle cx="43" cy="73" r="3" fill="#211503"/>
+            <circle cx="78" cy="73" r="6.5" fill="#fff" stroke="#473007" stroke-width="2"/>
+            <circle cx="77" cy="73" r="3" fill="#211503"/>
+            <path d="M44 88 Q52 83 60 88 Q68 83 76 88" fill="none" stroke="#5c3e08" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>`,
+
+        star: `
+          <svg viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
+            ${bg}
+            <path d="M22 135 Q30 100 60 100 Q90 100 98 135 Z" fill="#e86ba9"/>
+            <path d="M20 84 Q18 28 60 26 Q102 28 100 84 Q96 102 84 102 L36 102 Q24 102 20 84 Z" fill="#f7cf63"/>
+            <ellipse cx="60" cy="70" rx="28" ry="30" fill="#ffe0c2" stroke="#8c5f3c" stroke-width="2.8"/>
+            <path d="M35 45 L46 28 L60 19 L74 28 L85 45 Z" fill="#7be8ff" stroke="#1e758c" stroke-width="2.2"/>
+            <polygon points="60,21 63,29 71,29 64,34 67,41 60,36 53,41 56,34 49,29 57,29" fill="#fff59e" stroke="#b38807" stroke-width="1"/>
+            <ellipse cx="47" cy="68" rx="7.5" ry="8.5" fill="#fff" stroke="#4f2c1b" stroke-width="2"/>
+            <circle cx="48" cy="68" r="4.2" fill="#2d4fa6"/>
+            <circle cx="49.5" cy="66" r="1.5" fill="#fff"/>
+            <ellipse cx="73" cy="68" rx="7.5" ry="8.5" fill="#fff" stroke="#4f2c1b" stroke-width="2"/>
+            <circle cx="72" cy="68" r="4.2" fill="#2d4fa6"/>
+            <circle cx="73.5" cy="66" r="1.5" fill="#fff"/>
+            <path d="M51 86 Q60 92 69 86" fill="none" stroke="#c44572" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>`,
+
+        zero: `
+          <svg viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
+            ${bg}
+            <path d="M18 135 L28 98 L92 98 L102 135 Z" fill="#181d22"/>
+            <polygon points="48,98 60,124 72,98" fill="#eef3f7"/>
+            <polygon points="56,101 64,101 62,130 58,130" fill="#111"/>
+            <ellipse cx="60" cy="69" rx="30" ry="32" fill="#829ba8" stroke="#25333b" stroke-width="3"/>
+            <ellipse cx="60" cy="40" rx="44" ry="8" fill="#1b2229" stroke="#0b0f12" stroke-width="2"/>
+            <path d="M32 39 L38 17 Q60 13 82 17 L88 39 Z" fill="#242e38" stroke="#0b0f12" stroke-width="2"/>
+            <rect x="34" y="32" width="52" height="5" fill="#465969"/>
+            <!-- Sleek 3-lens black spy sunglasses for 3 eyes -->
+            <circle cx="60" cy="54" r="7.5" fill="#0d1114" stroke="#000" stroke-width="2"/>
+            <rect x="33" y="60" width="23" height="14" rx="4" fill="#0d1114" stroke="#000" stroke-width="2"/>
+            <rect x="64" y="60" width="23" height="14" rx="4" fill="#0d1114" stroke="#000" stroke-width="2"/>
+            <line x1="56" y1="65" x2="64" y2="65" stroke="#000" stroke-width="3"/>
+            <line x1="37" y1="64" x2="45" y2="64" stroke="#4a6575" stroke-width="2" stroke-linecap="round"/>
+            <line x1="68" y1="64" x2="76" y2="64" stroke="#4a6575" stroke-width="2" stroke-linecap="round"/>
+            <line x1="57" y1="51" x2="63" y2="51" stroke="#4a6575" stroke-width="2" stroke-linecap="round"/>
+            <line x1="50" y1="86" x2="70" y2="86" stroke="#202e36" stroke-width="3" stroke-linecap="round"/>
+          </svg>`
+      };
+
+      return svgs[key] || svgs.zorg;
+    }
+
+    /* =========================================================================
+       3. WEB AUDIO API RETRO SYNTHESIZER
+    ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume();
+        }
+        return ctx;
+      }
+
+      function setEnabled(val) {
+        enabled = val;
+      }
+
+      function isEnabled() {
+        return enabled;
+      }
+
+      // Booth buzzer "NEXT!"
+      function playBuzzer() {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const osc1 = c.createOscillator();
+        const osc2 = c.createOscillator();
+        const gain = c.createGain();
+        osc1.type = 'sawtooth';
+        osc2.type = 'square';
+        osc1.frequency.setValueAtTime(165, now);
+        osc2.frequency.setValueAtTime(171, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.16, now + 0.02);
+        gain.gain.setValueAtTime(0.16, now + 0.32);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(c.destination);
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 0.46);
+        osc2.stop(now + 0.46);
+      }
+
+      // Heavy rubber stamp THUMP!
+      function playStamp() {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+
+        // Low thump oscillator
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(155, now);
+        osc.frequency.exponentialRampToValueAtTime(34, now + 0.16);
+        gain.gain.setValueAtTime(0.65, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + 0.21);
+
+        // Short slap noise burst
+        const bufferSize = c.sampleRate * 0.08;
+        const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.22));
+        }
+        const noise = c.createBufferSource();
+        noise.buffer = buffer;
+        const filter = c.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 950;
+        const nGain = c.createGain();
+        nGain.gain.setValueAtTime(0.45, now);
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(c.destination);
+        noise.start(now);
+      }
+
+      // Authentic dot-matrix printer BZZT-BZZT-BZZT!
+      function playCitationPrinter() {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const bursts = [0, 0.16, 0.32, 0.48];
+        bursts.forEach((offset, idx) => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(idx % 2 === 0 ? 480 : 540, now + offset);
+          osc.frequency.linearRampToValueAtTime(290, now + offset + 0.11);
+
+          // Amplitude modulation for mechanical dot-matrix rattle
+          const lfo = c.createOscillator();
+          const lfoGain = c.createGain();
+          lfo.frequency.value = 55;
+          lfoGain.gain.value = 0.09;
+
+          gain.gain.setValueAtTime(0.14, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.12);
+
+          lfo.connect(lfoGain);
+          lfoGain.connect(gain.gain);
+          osc.connect(gain);
+          gain.connect(c.destination);
+
+          osc.start(now + offset);
+          lfo.start(now + offset);
+          osc.stop(now + offset + 0.13);
+          lfo.stop(now + offset + 0.13);
+        });
+      }
+
+      // Coin / Credits chime
+      function playCreditChime() {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        [660, 990].forEach((freq, i) => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.18, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.24);
+        });
+      }
+
+      // New day fanfare (retro bureaucratic motif)
+      function playDayStart() {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const notes = [
+          { f: 196, t: 0.0, d: 0.14 },
+          { f: 247, t: 0.15, d: 0.14 },
+          { f: 294, t: 0.30, d: 0.14 },
+          { f: 392, t: 0.45, d: 0.32 }
+        ];
+        notes.forEach(n => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.11, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.02);
+        });
+      }
+
+      // Promotion ceremony triumphant jingle
+      function playPromotionFanfare() {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const notes = [
+          { f: 392, t: 0.00, d: 0.14 },
+          { f: 392, t: 0.16, d: 0.14 },
+          { f: 523.25, t: 0.32, d: 0.22 },
+          { f: 493.88, t: 0.56, d: 0.14 },
+          { f: 523.25, t: 0.72, d: 0.14 },
+          { f: 659.25, t: 0.88, d: 0.45 }
+        ];
+        notes.forEach(n => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.22, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.02);
+        });
+      }
+
+      return {
+        setEnabled,
+        isEnabled,
+        playBuzzer,
+        playStamp,
+        playCitationPrinter,
+        playCreditChime,
+        playDayStart,
+        playPromotionFanfare
+      };
+    })();
+
+    /* =========================================================================
+       4. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    ========================================================================= */
+    const STORAGE_KEY = 'papers_please_galactic_checkpoint_v1';
+    const BOOTH_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+    function createDefaultState() {
+      return {
+        phase: 'lobby', // 'lobby' | 'game' | 'ceremony'
+        gameStarted: false,
+        boothCount: 4,
+        startingCredits: 50,
+        booths: [
+          { id: 0, name: 'Booth A', credits: 50, citations: 0, stampsAwarded: 0, fixesAwarded: 0 },
+          { id: 1, name: 'Booth B', credits: 50, citations: 0, stampsAwarded: 0, fixesAwarded: 0 },
+          { id: 2, name: 'Booth C', credits: 50, citations: 0, stampsAwarded: 0, fixesAwarded: 0 },
+          { id: 3, name: 'Booth D', credits: 50, citations: 0, stampsAwarded: 0, fixesAwarded: 0 }
+        ],
+        currentDay: 1,
+        completedDays: [],
+        viewMode: 'trio', // 'trio' | 'inspect' | 'report'
+        inspectIndex: 0, // 0, 1, 2
+        revealedPassengers: {}, // { '1.1': true, ... }
+        soundEnabled: true,
+        citationSerial: 1001
+      };
+    }
+
+    let state = loadState();
+    let timerInterval = null;
+    let timerRemainingSec = DAYS_DB[state.currentDay - 1].durationSec;
+    let timerRunning = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(createDefaultState(), parsed);
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    /* =========================================================================
+       5. HELPER UTILITIES
+    ========================================================================= */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightTerms(text, terms, isRevealed) {
+      let safe = escapeHTML(text);
+      if (!isRevealed || !terms || !terms.length) return safe;
+      terms.forEach(term => {
+        const escapedTerm = escapeHTML(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(escapedTerm, 'g');
+        safe = safe.replace(regex, `<span class="err-mark">${escapeHTML(term)}</span>`);
+      });
+      return safe;
+    }
+
+    function getCurrentDayObj() {
+      return DAYS_DB[state.currentDay - 1];
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function getRankInfo(credits) {
+      if (credits >= 220) {
+        return {
+          tierClass: 'tier-chief',
+          medal: '🎖️',
+          title: 'CHIEF GALACTIC INSPECTOR',
+          quote: 'Absolutní elita! Neproklouzla ani jedna chyba, planeta Země je v bezpečí!'
+        };
+      }
+      if (credits >= 150) {
+        return {
+          tierClass: 'tier-senior',
+          medal: '🛂',
+          title: 'SENIOR BORDER OFFICER',
+          quote: 'Skvělá práce, odhalili jste většinu pašeráků a padělatelů.'
+        };
+      }
+      return {
+        tierClass: 'tier-shredder',
+        medal: '🗑️',
+        title: 'SPACE PAPER SHREDDER',
+        quote: 'Pustili jste na Zemi moc mimozemšťanů se špatnou angličtinou – zítra jdete skartovat staré pasy!'
+      };
+    }
+
+    /* =========================================================================
+       6. TIMER ENGINE
+    ========================================================================= */
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRunning = false;
+    }
+
+    function resetTimerForCurrentDay() {
+      stopTimer();
+      timerRemainingSec = getCurrentDayObj().durationSec;
+      renderTimer();
+    }
+
+    function startTimer() {
+      if (timerRunning) return;
+      if (timerRemainingSec <= 0) {
+        timerRemainingSec = getCurrentDayObj().durationSec;
+      }
+      timerRunning = true;
+      SoundFX.playBuzzer();
+      renderTimer();
+      timerInterval = setInterval(() => {
+        timerRemainingSec--;
+        renderTimer();
+        if (timerRemainingSec <= 0) {
+          stopTimer();
+          SoundFX.playBuzzer();
+          setTimeout(() => SoundFX.playBuzzer(), 520);
+        }
+      }, 1000);
+    }
+
+    function renderTimer() {
+      const el = document.getElementById('crt-timer');
+      if (!el) return;
+      el.textContent = formatTime(timerRemainingSec);
+      el.classList.remove('warning', 'urgent');
+      if (timerRemainingSec <= 30) {
+        el.classList.add('urgent');
+      } else if (timerRemainingSec <= 60) {
+        el.classList.add('warning');
+      }
+    }
+
+    /* =========================================================================
+       7. DOT-MATRIX CITATION TOAST & SCORE UPDATES
+    ========================================================================= */
+    function spawnCitationSlip(boothName) {
+      const stack = document.getElementById('citation-printer-stack');
+      const serial = state.citationSerial++;
+      saveState();
+
+      const slip = document.createElement('div');
+      slip.className = 'citation-slip';
+      slip.innerHTML = `
+        <div class="citation-header">
+          <span>⚠️ M.O.A. CITATION</span>
+          <span>#${serial}</span>
+        </div>
+        <div class="citation-body">
+          <strong>BOOTH:</strong> ${escapeHTML(boothName)}<br/>
+          <strong>VIOLATION:</strong> Protocol / Grammar Error<br/>
+          <strong>DAY:</strong> DAY ${state.currentDay} SHIFT
+        </div>
+        <div class="citation-penalty">
+          <span>PENALTY DEDUCTED</span>
+          <span>-10 CREDITS</span>
+        </div>
+      `;
+
+      slip.addEventListener('click', () => slip.remove());
+      stack.appendChild(slip);
+
+      setTimeout(() => {
+        if (slip.parentNode) {
+          slip.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+          slip.style.opacity = '0';
+          slip.style.transform = 'translateX(40px)';
+          setTimeout(() => slip.remove(), 360);
+        }
+      }, 4500);
+    }
+
+    function adjustCredits(boothIndex, type) {
+      const booth = state.booths[boothIndex];
+      if (!booth) return;
+
+      if (type === 'stamp') {
+        booth.credits += 10;
+        booth.stampsAwarded = (booth.stampsAwarded || 0) + 1;
+        SoundFX.playCreditChime();
+      } else if (type === 'fix') {
+        booth.credits += 10;
+        booth.fixesAwarded = (booth.fixesAwarded || 0) + 1;
+        SoundFX.playCreditChime();
+      } else if (type === 'citation') {
+        booth.credits -= 10;
+        booth.citations = (booth.citations || 0) + 1;
+        SoundFX.playCitationPrinter();
+        spawnCitationSlip(booth.name);
+      }
+
+      saveState();
+      renderScoreboard();
+      if (state.viewMode === 'inspect') {
+        renderQuickScoreStrip();
+      }
+      if (state.viewMode === 'report') {
+        renderEndOfDayReport();
+      }
+
+      // Flash card border
+      const flashClass = type === 'citation' ? 'flash-minus' : 'flash-plus';
+      document.querySelectorAll(`[data-booth-card="${boothIndex}"]`).forEach(card => {
+        card.classList.remove('flash-plus', 'flash-minus');
+        void card.offsetWidth;
+        card.classList.add(flashClass);
+        setTimeout(() => card.classList.remove(flashClass), 700);
+      });
+    }
+
+    /* =========================================================================
+       8. CONFETTI ANIMATION FOR PROMOTION CEREMONY
+    ========================================================================= */
+    let confettiAnimId = null;
+
+    function startConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.classList.remove('hidden');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#ffbe3b', '#4af69b', '#5cf2ff', '#ff5f68', '#ffffff', '#c7a4f5'];
+      const pieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 7 + Math.random() * 7,
+        h: 10 + Math.random() * 8,
+        vx: (Math.random() - 0.5) * 3.2,
+        vy: 2.5 + Math.random() * 3.8,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.16,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function tick() {
+        frames++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > canvas.height + 20 && frames < 240) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (frames < 340) {
+          confettiAnimId = requestAnimationFrame(tick);
+        } else {
+          stopConfetti();
+        }
+      }
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      tick();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.classList.add('hidden');
+    }
+
+    /* =========================================================================
+       9. RENDERING FUNCTIONS
+    ========================================================================= */
+    function renderAll() {
+      SoundFX.setEnabled(state.soundEnabled);
+      document.getElementById('sound-toggle-btn').textContent = state.soundEnabled ? '🔊 Zvuk: ZAP' : '🔇 Zvuk: VYP';
+
+      const lobbyEl = document.getElementById('phase-lobby');
+      const gameEl = document.getElementById('phase-game');
+      const ceremonyEl = document.getElementById('phase-ceremony');
+      const goCeremonyBtn = document.getElementById('go-ceremony-btn');
+      const resetCreditsBtn = document.getElementById('reset-credits-btn');
+
+      lobbyEl.classList.add('hidden');
+      gameEl.classList.add('hidden');
+      ceremonyEl.classList.add('hidden');
+
+      if (state.phase === 'lobby') {
+        stopTimer();
+        stopConfetti();
+        lobbyEl.classList.remove('hidden');
+        goCeremonyBtn.classList.add('hidden');
+        resetCreditsBtn.classList.add('hidden');
+        renderLobby();
+      } else if (state.phase === 'game') {
+        stopConfetti();
+        gameEl.classList.remove('hidden');
+        goCeremonyBtn.classList.remove('hidden');
+        resetCreditsBtn.classList.remove('hidden');
+        renderGameScreen();
+      } else if (state.phase === 'ceremony') {
+        stopTimer();
+        ceremonyEl.classList.remove('hidden');
+        goCeremonyBtn.classList.add('hidden');
+        resetCreditsBtn.classList.add('hidden');
+        renderCeremony();
+      }
+    }
+
+    /* ----- PHASE 1: LOBBY RENDER ----- */
+    function syncBoothArrayLength() {
+      const target = state.boothCount;
+      while (state.booths.length < target) {
+        const idx = state.booths.length;
+        state.booths.push({
+          id: idx,
+          name: `Booth ${BOOTH_LETTERS[idx] || idx + 1}`,
+          credits: state.startingCredits,
+          citations: 0,
+          stampsAwarded: 0,
+          fixesAwarded: 0
+        });
+      }
+      if (state.booths.length > target) {
+        state.booths = state.booths.slice(0, target);
+      }
+    }
+
+    function renderLobby() {
+      syncBoothArrayLength();
+      document.getElementById('booth-count-display').textContent = state.boothCount;
+      document.getElementById('starting-credits-input').value = state.startingCredits;
+
+      const resumeBtn = document.getElementById('resume-shift-btn');
+      if (state.gameStarted) {
+        resumeBtn.classList.remove('hidden');
+        resumeBtn.textContent = `▶️ POKRAČOVAT V ROZEHRANÉ SMĚNĚ (DAY ${state.currentDay})`;
+      } else {
+        resumeBtn.classList.add('hidden');
+      }
+
+      const container = document.getElementById('lobby-booths-container');
+      container.innerHTML = '';
+      state.booths.forEach((b, idx) => {
+        const div = document.createElement('div');
+        div.className = 'booth-input-item';
+        div.innerHTML = `
+          <label for="booth-name-${idx}">PŘEPÁŽKA #${idx + 1}</label>
+          <input id="booth-name-${idx}" type="text" value="${escapeHTML(b.name)}" maxlength="28" />
+        `;
+        const inp = div.querySelector('input');
+        inp.addEventListener('input', (e) => {
+          state.booths[idx].name = e.target.value.trim() || `Booth ${BOOTH_LETTERS[idx] || idx + 1}`;
+          saveState();
+        });
+        container.appendChild(div);
+      });
+    }
+
+    /* ----- PHASE 2: GAME SCREEN RENDER ----- */
+    function renderGameScreen() {
+      renderDayTabs();
+      renderScoreboard();
+      renderRulesBulletin();
+
+      const trioEl = document.getElementById('workspace-trio');
+      const inspectEl = document.getElementById('workspace-inspect');
+      const reportEl = document.getElementById('workspace-report');
+
+      trioEl.classList.add('hidden');
+      inspectEl.classList.add('hidden');
+      reportEl.classList.add('hidden');
+
+      const btnTrio = document.getElementById('mode-trio-btn');
+      const btnInspect = document.getElementById('mode-inspect-btn');
+      btnTrio.className = state.viewMode === 'trio' ? 'btn btn-blue' : 'btn';
+      btnInspect.className = state.viewMode === 'inspect' ? 'btn btn-amber' : 'btn';
+
+      if (state.viewMode === 'trio') {
+        trioEl.classList.remove('hidden');
+        renderTimer();
+        renderTrioWorkspace();
+      } else if (state.viewMode === 'inspect') {
+        stopTimer();
+        inspectEl.classList.remove('hidden');
+        renderInspectWorkspace();
+      } else if (state.viewMode === 'report') {
+        stopTimer();
+        reportEl.classList.remove('hidden');
+        renderEndOfDayReport();
+      }
+    }
+
+    function renderDayTabs() {
+      const container = document.getElementById('day-tabs-container');
+      container.innerHTML = '';
+      DAYS_DB.forEach(d => {
+        const btn = document.createElement('button');
+        const isActive = d.day === state.currentDay;
+        const isDone = state.completedDays.includes(d.day);
+        btn.className = `day-tab ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}`;
+        btn.textContent = `${isDone ? '✓ ' : ''}DAY ${d.day}`;
+        btn.addEventListener('click', () => switchDay(d.day));
+        container.appendChild(btn);
+      });
+    }
+
+    function buildBoothCardsHTML() {
+      return state.booths.map((b, idx) => `
+        <div class="booth-card" data-booth-card="${idx}">
+          <div class="booth-header">
+            <div class="booth-name" title="${escapeHTML(b.name)}">${escapeHTML(b.name)}</div>
+            <div class="booth-credits ${b.credits < 30 ? 'low' : ''}">${b.credits} CR</div>
+          </div>
+          <div class="booth-btns">
+            <button class="mini-btn stamp-ok" data-score-booth="${idx}" data-score-type="stamp">✅ +10 Razítko</button>
+            <button class="mini-btn fix-ok" data-score-booth="${idx}" data-score-type="fix">✍️ +10 Oprava</button>
+            <button class="mini-btn cite-btn" data-score-booth="${idx}" data-score-type="citation">⚠️ CITATION -10</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function bindBoothButtons(container) {
+      container.querySelectorAll('[data-score-booth]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-score-booth'));
+          const type = btn.getAttribute('data-score-type');
+          adjustCredits(idx, type);
+        });
+      });
+    }
+
+    function renderScoreboard() {
+      const el = document.getElementById('top-scoreboard');
+      el.innerHTML = buildBoothCardsHTML();
+      bindBoothButtons(el);
+    }
+
+    function renderRulesBulletin() {
+      const dayObj = getCurrentDayObj();
+      document.getElementById('bulletin-title').textContent = `📜 DAILY RULES BULLETIN — ${dayObj.title}`;
+      document.getElementById('bulletin-subtitle').textContent = `GRAMATIKA: ${dayObj.grammarFocus}`;
+
+      const activeRules = RULES_DB.filter(r => r.day <= state.currentDay);
+      const grid = document.getElementById('rules-grid');
+      grid.innerHTML = activeRules.map(r => {
+        const isNew = r.day === state.currentDay;
+        return `
+          <div class="rule-item ${isNew ? 'new-rule' : 'old-rule'}">
+            <span class="rule-badge ${isNew ? 'new' : 'old'}">${isNew ? 'NEW!' : 'STÁLE PLATÍ'}</span>
+            <div><strong>${escapeHTML(r.label)}:</strong> ${escapeHTML(r.text)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildPassengerDocumentsHTML(p, isDetail) {
+      const revealed = Boolean(state.revealedPassengers[p.id]);
+      const pErrs = revealed ? p.errorHighlights.passportFields : [];
+      const eErrs = revealed ? p.errorHighlights.entryFields : [];
+
+      const stampHTML = revealed
+        ? `<div class="stamp-overlay ${p.verdict === 'APPROVED' ? 'approved' : 'denied'}">${p.verdict}</div>`
+        : '';
+
+      const passportHTML = `
+        <div class="passport-doc">
+          ${stampHTML}
+          <div class="doc-header">
+            <span>🛂 GALACTIC PASSPORT</span>
+            <span>ID #${escapeHTML(p.id)}</span>
+          </div>
+          <div class="passport-body">
+            <div class="portrait-frame">${getAlienSVG(p.avatarKey)}</div>
+            <div class="doc-fields">
+              <div class="doc-row">
+                <span class="doc-label">Name:</span>
+                <span class="doc-val ${pErrs.includes('name') ? 'field-err' : ''}">${escapeHTML(p.passport.name)}</span>
+              </div>
+              <div class="doc-row">
+                <span class="doc-label">Planet:</span>
+                <span class="doc-val ${pErrs.includes('planet') ? 'field-err' : ''}">${escapeHTML(p.passport.planet)}</span>
+              </div>
+              ${p.passport.age !== undefined ? `
+                <div class="doc-row">
+                  <span class="doc-label">Age:</span>
+                  <span class="doc-val ${pErrs.includes('age') ? 'field-err' : ''}">${escapeHTML(p.passport.age)}</span>
+                </div>` : ''}
+              ${p.passport.eyes !== undefined ? `
+                <div class="doc-row">
+                  <span class="doc-label">Eyes:</span>
+                  <span class="doc-val ${pErrs.includes('eyes') ? 'field-err' : ''}">${escapeHTML(p.passport.eyes)}</span>
+                </div>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+
+      const entryCardHTML = p.entryCard ? `
+        <div class="entry-card-doc">
+          <div class="doc-header">
+            <span>🪪 EARTH ENTRY CARD</span>
+            <span>OFFICIAL PERMIT</span>
+          </div>
+          <div class="entry-fields-grid">
+            <div class="doc-row">
+              <span class="doc-label">Name:</span>
+              <span class="doc-val ${eErrs.includes('name') ? 'field-err' : ''}">${escapeHTML(p.entryCard.name)}</span>
+            </div>
+            <div class="doc-row">
+              <span class="doc-label">Planet:</span>
+              <span class="doc-val ${eErrs.includes('planet') ? 'field-err' : ''}">${escapeHTML(p.entryCard.planet)}</span>
+            </div>
+            <div class="doc-row">
+              <span class="doc-label">Eyes:</span>
+              <span class="doc-val ${eErrs.includes('eyes') ? 'field-err' : ''}">${escapeHTML(p.entryCard.eyes)}</span>
+            </div>
+            ${p.entryCard.stay ? `
+              <div class="doc-row">
+                <span class="doc-label">Stay:</span>
+                <span class="doc-val ${eErrs.includes('stay') ? 'field-err' : ''}">${escapeHTML(p.entryCard.stay)}</span>
+              </div>` : ''}
+          </div>
+        </div>
+      ` : '';
+
+      const xrayHTML = p.bag ? `
+        <div class="xray-box">
+          <div class="xray-title">
+            <span>📡 X-RAY LUGGAGE SCANNER</span>
+            <span>SCAN ACTIVE</span>
+          </div>
+          <div class="xray-content">🧳 ${highlightTerms(p.bag, p.errorHighlights.bagTerms, revealed)}</div>
+        </div>
+      ` : '';
+
+      const declHTML = `
+        <div class="declaration-box ${p.isVip ? 'vip-note' : ''}">
+          <div class="declaration-label">
+            <span>🗣️ ${escapeHTML(p.declarationLabel)}</span>
+            ${p.isVip ? '<span>✨ NIGHT VIP</span>' : '<span>CHECK GRAMMAR!</span>'}
+          </div>
+          <div class="declaration-text">“${highlightTerms(p.declaration, p.errorHighlights.declTerms, revealed)}”</div>
+        </div>
+      `;
+
+      if (isDetail) {
+        return `
+          <div class="detail-docs-grid">
+            <div class="detail-left-col">
+              ${passportHTML}
+              ${entryCardHTML}
+            </div>
+            <div class="detail-right-col">
+              ${xrayHTML}
+              ${declHTML}
+            </div>
+          </div>
+        `;
+      }
+
+      return `${passportHTML}${entryCardHTML}${xrayHTML}${declHTML}`;
+    }
+
+    function renderTrioWorkspace() {
+      const dayObj = getCurrentDayObj();
+      document.getElementById('timer-heading').textContent = `TICHÁ PRÁCE V LAVICI — ${dayObj.title}`;
+
+      const grid = document.getElementById('passengers-trio-grid');
+      grid.innerHTML = '';
+
+      dayObj.passengers.forEach((p, idx) => {
+        const revealed = Boolean(state.revealedPassengers[p.id]);
+        const slot = document.createElement('div');
+        slot.className = 'desk-slot';
+
+        let pillHTML = `<span class="slot-status-pill pending">ČEKÁ NA KONTROLU</span>`;
+        if (revealed) {
+          pillHTML = p.verdict === 'APPROVED'
+            ? `<span class="slot-status-pill approved">✓ APPROVED</span>`
+            : `<span class="slot-status-pill denied">✕ DENIED</span>`;
+        }
+
+        slot.innerHTML = `
+          <div class="slot-top-meta">
+            <strong>CESTUJÍCÍ #${idx + 1} (${escapeHTML(p.id)})</strong>
+            ${pillHTML}
+          </div>
+          ${buildPassengerDocumentsHTML(p, false)}
+          <button class="btn btn-amber" style="width:100%;margin-top:auto;" data-open-inspect="${idx}">
+            🔍 Zkontrolovat: ${escapeHTML(p.name)}
+          </button>
+        `;
+
+        slot.querySelector('[data-open-inspect]').addEventListener('click', () => {
+          state.viewMode = 'inspect';
+          state.inspectIndex = idx;
+          saveState();
+          renderGameScreen();
+        });
+
+        grid.appendChild(slot);
+      });
+    }
+
+    function renderInspectWorkspace() {
+      const dayObj = getCurrentDayObj();
+      const passengers = dayObj.passengers;
+      if (state.inspectIndex < 0 || state.inspectIndex >= passengers.length) {
+        state.inspectIndex = 0;
+      }
+      const p = passengers[state.inspectIndex];
+      const revealed = Boolean(state.revealedPassengers[p.id]);
+
+      // Passenger selector pills
+      const pillsEl = document.getElementById('inspect-passenger-pills');
+      pillsEl.innerHTML = passengers.map((item, i) => {
+        const rev = Boolean(state.revealedPassengers[item.id]);
+        const cls = [
+          'p-pill',
+          i === state.inspectIndex ? 'active' : '',
+          rev ? (item.verdict === 'APPROVED' ? 'stamped-ok' : 'stamped-no') : ''
+        ].join(' ');
+        const icon = rev ? (item.verdict === 'APPROVED' ? '✅ ' : '❌ ') : `${i + 1}. `;
+        return `<button class="${cls}" data-pick-p="${i}">${icon}${escapeHTML(item.name)}</button>`;
+      }).join('');
+
+      pillsEl.querySelectorAll('[data-pick-p]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.inspectIndex = Number(btn.getAttribute('data-pick-p'));
+          saveState();
+          renderInspectWorkspace();
+        });
+      });
+
+      document.getElementById('prev-passenger-btn').disabled = state.inspectIndex === 0;
+      const nextBtn = document.getElementById('next-passenger-btn');
+      if (state.inspectIndex < passengers.length - 1) {
+        nextBtn.textContent = `Další cestující (${passengers[state.inspectIndex + 1].name}) ➡️`;
+      } else {
+        nextBtn.textContent = `📊 Dokončit DAY ${state.currentDay} ➡️`;
+      }
+
+      // Build detail card
+      const container = document.getElementById('detail-passenger-container');
+      const allDayRevealed = passengers.every(x => state.revealedPassengers[x.id]);
+
+      let explanationHTML = '';
+      if (revealed) {
+        const correctionsHTML = p.corrections.length > 0
+          ? `<ul class="corrections-list">
+              ${p.corrections.map(c => `
+                <li>
+                  <span class="fix-bad">${escapeHTML(c.bad)}</span>
+                  <span class="fix-arrow">➜</span>
+                  <span class="fix-good">${escapeHTML(c.good)}</span>
+                  <span style="color:#b7cbd6;font-size:0.95rem;margin-left:8px;">(${escapeHTML(c.note)})</span>
+                </li>
+              `).join('')}
+            </ul>`
+          : '';
+
+        explanationHTML = `
+          <div class="explanation-box ${p.verdict === 'APPROVED' ? 'approved' : 'denied'}">
+            <div class="explanation-header">
+              <span>${p.verdict === 'APPROVED' ? '✅ VERDIKT: APPROVED (VSTUP POVOLEN)' : '❌ VERDIKT: DENIED (VSTUP ZAMÍTNUT)'}</span>
+            </div>
+            <div class="explanation-text">${escapeHTML(p.explanation)}</div>
+            ${correctionsHTML}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+          <div style="font-family:var(--font-crt);font-size:2rem;color:var(--crt-amber);letter-spacing:1px;">
+            KONTROLA CESTUJÍCÍHO ${state.inspectIndex + 1}/3 — ${escapeHTML(p.name.toUpperCase())}
+          </div>
+          <div style="font-family:var(--font-mono);color:#9ab2c0;">
+            DAY ${state.currentDay} • ID ${escapeHTML(p.id)}
+          </div>
+        </div>
+
+        ${buildPassengerDocumentsHTML(p, true)}
+
+        <div class="verdict-action-bar">
+          ${!revealed
+            ? `<button id="stamp-reveal-btn" class="stamp-trigger-btn">🛂 ORAZÍTKOVAT A ODHALIT VERDIKT</button>`
+            : `
+              <button id="unreveal-btn" class="btn">↩️ Skrýt razítko</button>
+              ${state.inspectIndex < passengers.length - 1
+                ? `<button id="inline-next-btn" class="btn btn-primary btn-lg">➡️ Další cestující: ${escapeHTML(passengers[state.inspectIndex + 1].name)}</button>`
+                : `<button id="inline-finish-day-btn" class="btn btn-primary btn-lg">📊 Zobrazit END OF DAY ${state.currentDay} REPORT</button>`
+              }
+            `
+          }
+          ${allDayRevealed && state.inspectIndex < passengers.length - 1
+            ? `<button id="inline-finish-day-alt" class="btn btn-amber">📊 Přejít na END OF DAY ${state.currentDay} REPORT</button>`
+            : ''
+          }
+        </div>
+
+        ${explanationHTML}
+
+        <div class="quick-score-strip">
+          <div class="quick-score-title">⚡ Rychlé udělení kreditů přepážkám za cestujícího ${escapeHTML(p.name)}:</div>
+          <div id="inline-quick-scoreboard" class="scoreboard-grid" style="margin-bottom:0;"></div>
+        </div>
+      `;
+
+      const stampBtn = document.getElementById('stamp-reveal-btn');
+      if (stampBtn) {
+        stampBtn.addEventListener('click', () => {
+          state.revealedPassengers[p.id] = true;
+          if (passengers.every(x => state.revealedPassengers[x.id]) && !state.completedDays.includes(state.currentDay)) {
+            state.completedDays.push(state.currentDay);
+          }
+          saveState();
+          SoundFX.playStamp();
+          renderDayTabs();
+          renderInspectWorkspace();
+        });
+      }
+
+      const unrevealBtn = document.getElementById('unreveal-btn');
+      if (unrevealBtn) {
+        unrevealBtn.addEventListener('click', () => {
+          delete state.revealedPassengers[p.id];
+          saveState();
+          renderInspectWorkspace();
+        });
+      }
+
+      const inlineNext = document.getElementById('inline-next-btn');
+      if (inlineNext) {
+        inlineNext.addEventListener('click', () => {
+          state.inspectIndex++;
+          saveState();
+          SoundFX.playBuzzer();
+          renderInspectWorkspace();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      const inlineFinish = document.getElementById('inline-finish-day-btn');
+      if (inlineFinish) {
+        inlineFinish.addEventListener('click', openEndOfDayReport);
+      }
+
+      const inlineFinishAlt = document.getElementById('inline-finish-day-alt');
+      if (inlineFinishAlt) {
+        inlineFinishAlt.addEventListener('click', openEndOfDayReport);
+      }
+
+      renderQuickScoreStrip();
+    }
+
+    function renderQuickScoreStrip() {
+      const quickEl = document.getElementById('inline-quick-scoreboard');
+      if (!quickEl) return;
+      quickEl.innerHTML = buildBoothCardsHTML();
+      bindBoothButtons(quickEl);
+    }
+
+    function openEndOfDayReport() {
+      if (!state.completedDays.includes(state.currentDay)) {
+        state.completedDays.push(state.currentDay);
+      }
+      state.viewMode = 'report';
+      saveState();
+      SoundFX.playDayStart();
+      renderGameScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderEndOfDayReport() {
+      const sorted = [...state.booths].sort((a, b) => b.credits - a.credits);
+      const container = document.getElementById('end-of-day-report-container');
+      const isLastDay = state.currentDay >= 4;
+
+      container.innerHTML = `
+        <h2 class="report-title">📋 END OF DAY ${state.currentDay} REPORT</h2>
+        <div class="report-sub">Směna DAY ${state.currentDay} byla uzavřena. Aktuální pořadí celních přepážek:</div>
+
+        <div class="standings-list">
+          ${sorted.map((b, i) => `
+            <div class="standing-row ${i === 0 ? 'rank-1' : ''}">
+              <div class="standing-pos">#${i + 1}</div>
+              <div class="standing-name">
+                ${escapeHTML(b.name)}
+                <div style="font-size:0.84rem;color:#93aab8;font-weight:500;">
+                  Razítka: ${b.stampsAwarded || 0} • Opravy: ${b.fixesAwarded || 0} • Pokuty (Citations): ${b.citations || 0}
+                </div>
+              </div>
+              <div class="standing-credits">${b.credits} CREDITS</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;">
+          <button id="report-back-inspect-btn" class="btn btn-lg">⬅️ Zpět ke kontrole DAY ${state.currentDay}</button>
+          ${!isLastDay
+            ? `<button id="start-next-day-btn" class="btn btn-primary btn-lg">➡️ ZAHÁJIT DALŠÍ DEN (DAY ${state.currentDay + 1})</button>`
+            : `<button id="go-final-ceremony-btn" class="btn btn-amber btn-lg">🏆 ZAHÁJIT POVÝŠENÍ CELNÍKŮ (CEREMONY)</button>`
+          }
+        </div>
+      `;
+
+      document.getElementById('report-back-inspect-btn').addEventListener('click', () => {
+        state.viewMode = 'inspect';
+        saveState();
+        renderGameScreen();
+      });
+
+      const nextDayBtn = document.getElementById('start-next-day-btn');
+      if (nextDayBtn) {
+        nextDayBtn.addEventListener('click', () => {
+          switchDay(state.currentDay + 1);
+        });
+      }
+
+      const ceremonyBtn = document.getElementById('go-final-ceremony-btn');
+      if (ceremonyBtn) {
+        ceremonyBtn.addEventListener('click', openPromotionCeremony);
+      }
+    }
+
+    function switchDay(dayNum) {
+      state.currentDay = dayNum;
+      state.viewMode = 'trio';
+      state.inspectIndex = 0;
+      saveState();
+      resetTimerForCurrentDay();
+      SoundFX.playDayStart();
+      renderGameScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ----- PHASE 3: PROMOTION CEREMONY ----- */
+    function openPromotionCeremony() {
+      state.phase = 'ceremony';
+      saveState();
+      renderAll();
+      SoundFX.playPromotionFanfare();
+      startConfetti();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCeremony() {
+      const sorted = [...state.booths].sort((a, b) => b.credits - a.credits);
+      const container = document.getElementById('promotion-cards-container');
+
+      container.innerHTML = sorted.map((b, idx) => {
+        const rank = getRankInfo(b.credits);
+        return `
+          <div class="promo-card ${rank.tierClass}">
+            <div class="promo-medal">${rank.medal}</div>
+            <div>
+              <div class="promo-team-name">#${idx + 1} • ${escapeHTML(b.name)}</div>
+              <div class="promo-rank-title">${rank.medal} ${escapeHTML(rank.title)}</div>
+              <div class="promo-quote">„${escapeHTML(rank.quote)}“</div>
+            </div>
+            <div style="text-align:center;">
+              <div class="standing-credits" style="font-size:2.3rem;">${b.credits} CR</div>
+              <div style="font-family:var(--font-mono);font-size:0.8rem;color:#9bb0bd;margin-top:4px;">
+                Pokuty: ${b.citations || 0}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Populate full 12-passenger recap table
+      const tbody = document.getElementById('recap-table-body');
+      tbody.innerHTML = DAYS_DB.flatMap(d =>
+        d.passengers.map(p => `
+          <tr>
+            <td style="font-family:var(--font-mono);white-space:nowrap;">DAY ${d.day}</td>
+            <td><strong>${escapeHTML(p.name)}</strong><br/><span style="font-size:0.82rem;color:#97aebd;">${escapeHTML(p.passport.planet)}</span></td>
+            <td>
+              <span class="slot-status-pill ${p.verdict === 'APPROVED' ? 'approved' : 'denied'}">${p.verdict}</span>
+            </td>
+            <td>
+              ${p.bag ? `<div style="margin-bottom:4px;">🧳 ${highlightTerms(p.bag, p.errorHighlights.bagTerms, true)}</div>` : ''}
+              <div>🗣️ “${highlightTerms(p.declaration, p.errorHighlights.declTerms, true)}”</div>
+            </td>
+            <td>${escapeHTML(p.explanation)}</td>
+          </tr>
+        `)
+      ).join('');
+    }
+
+    /* =========================================================================
+       10. GLOBAL EVENT LISTENERS
+    ========================================================================= */
+    document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      SoundFX.setEnabled(state.soundEnabled);
+      saveState();
+      document.getElementById('sound-toggle-btn').textContent = state.soundEnabled ? '🔊 Zvuk: ZAP' : '🔇 Zvuk: VYP';
+      if (state.soundEnabled) SoundFX.playCreditChime();
+    });
+
+    document.getElementById('lobby-btn').addEventListener('click', () => {
+      if (state.phase !== 'lobby') {
+        const goBack = confirm('Vrátit se do Lobby? Rozehraná směna zůstane uložena, nebo v Lobby můžete spustit novou.');
+        if (!goBack) return;
+      }
+      state.phase = 'lobby';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('reset-credits-btn').addEventListener('click', () => {
+      if (!confirm(`Opravdu resetovat kredity všech přepážek zpět na ${state.startingCredits} Credits?`)) return;
+      state.booths.forEach(b => {
+        b.credits = state.startingCredits;
+        b.citations = 0;
+        b.stampsAwarded = 0;
+        b.fixesAwarded = 0;
+      });
+      saveState();
+      renderGameScreen();
+    });
+
+    document.getElementById('go-ceremony-btn').addEventListener('click', openPromotionCeremony);
+
+    // Lobby Controls
+    document.getElementById('booth-minus-btn').addEventListener('click', () => {
+      if (state.boothCount > 2) {
+        state.boothCount--;
+        syncBoothArrayLength();
+        saveState();
+        renderLobby();
+      }
+    });
+
+    document.getElementById('booth-plus-btn').addEventListener('click', () => {
+      if (state.boothCount < 6) {
+        state.boothCount++;
+        syncBoothArrayLength();
+        saveState();
+        renderLobby();
+      }
+    });
+
+    document.getElementById('starting-credits-input').addEventListener('change', (e) => {
+      const val = Math.max(0, Math.min(500, parseInt(e.target.value, 10) || 50));
+      state.startingCredits = val;
+      e.target.value = val;
+      saveState();
+    });
+
+    document.getElementById('start-shift-btn').addEventListener('click', () => {
+      if (state.gameStarted) {
+        const ok = confirm('Spustit úplně NOVOU směnu od DAY 1? Dosavadní razítka a kredity se vyresetují.');
+        if (!ok) return;
+      }
+      syncBoothArrayLength();
+      state.booths.forEach((b, idx) => {
+        const inp = document.getElementById(`booth-name-${idx}`);
+        if (inp) b.name = inp.value.trim() || `Booth ${BOOTH_LETTERS[idx] || idx + 1}`;
+        b.credits = state.startingCredits;
+        b.citations = 0;
+        b.stampsAwarded = 0;
+        b.fixesAwarded = 0;
+      });
+      state.gameStarted = true;
+      state.phase = 'game';
+      state.currentDay = 1;
+      state.completedDays = [];
+      state.viewMode = 'trio';
+      state.inspectIndex = 0;
+      state.revealedPassengers = {};
+      saveState();
+      resetTimerForCurrentDay();
+      SoundFX.playDayStart();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('resume-shift-btn').addEventListener('click', () => {
+      state.phase = 'game';
+      saveState();
+      resetTimerForCurrentDay();
+      renderAll();
+    });
+
+    // Game Screen Mode Controls
+    document.getElementById('mode-trio-btn').addEventListener('click', () => {
+      state.viewMode = 'trio';
+      saveState();
+      renderGameScreen();
+    });
+
+    document.getElementById('mode-inspect-btn').addEventListener('click', () => {
+      state.viewMode = 'inspect';
+      saveState();
+      renderGameScreen();
+    });
+
+    document.getElementById('end-day-report-btn').addEventListener('click', openEndOfDayReport);
+
+    // Timer Buttons
+    document.getElementById('timer-start-btn').addEventListener('click', startTimer);
+    document.getElementById('timer-pause-btn').addEventListener('click', () => {
+      stopTimer();
+      renderTimer();
+    });
+    document.getElementById('timer-plus-btn').addEventListener('click', () => {
+      timerRemainingSec += 60;
+      renderTimer();
+    });
+    document.getElementById('timer-reset-btn').addEventListener('click', resetTimerForCurrentDay);
+    document.getElementById('timer-to-inspect-btn').addEventListener('click', () => {
+      stopTimer();
+      state.viewMode = 'inspect';
+      state.inspectIndex = 0;
+      saveState();
+      SoundFX.playBuzzer();
+      renderGameScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Inspection Next / Prev
+    document.getElementById('prev-passenger-btn').addEventListener('click', () => {
+      if (state.inspectIndex > 0) {
+        state.inspectIndex--;
+        saveState();
+        renderInspectWorkspace();
+      }
+    });
+
+    document.getElementById('next-passenger-btn').addEventListener('click', () => {
+      const passengers = getCurrentDayObj().passengers;
+      if (state.inspectIndex < passengers.length - 1) {
+        state.inspectIndex++;
+        saveState();
+        SoundFX.playBuzzer();
+        renderInspectWorkspace();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        openEndOfDayReport();
+      }
+    });
+
+    // Ceremony Buttons
+    document.getElementById('toggle-recap-btn').addEventListener('click', () => {
+      const sec = document.getElementById('all-recap-section');
+      sec.classList.toggle('hidden');
+      if (!sec.classList.contains('hidden')) {
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    document.getElementById('back-to-game-btn').addEventListener('click', () => {
+      state.phase = 'game';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('ceremony-new-game-btn').addEventListener('click', () => {
+      state.phase = 'lobby';
+      saveState();
+      renderAll();
+    });
+
+    /* =========================================================================
+       11. INITIALIZATION
+    ========================================================================= */
+    resetTimerForCurrentDay();
+    renderAll();
+  </script>
+</body>
+</html>
